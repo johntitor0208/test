@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>善財童子五十三參：求法行旅</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+  :root {
+    --bg-parchment: #f5edd8;
+    --bg-paper: #fbf7ec;
+    --bg-card: #fffdf8;
+    --ink-dark: #2c1e16;
+    --ink-muted: #6b5344;
+    --gold-primary: #c5922e;
+    --gold-light: #f3e2b3;
+    --gold-border: #b88428;
+    --xing-red: #c0392b;
+    --xing-bg: #fdecea;
+    --jie-green: #1e7e48;
+    --jie-bg: #e8f6ee;
+    --cat-monk: #7b1fa2;
+    --cat-world: #1565c0;
+    --cat-ascetic: #bf360c;
+    --cat-youth: #00838f;
+    --shadow-soft: 0 4px 14px rgba(44, 30, 22, 0.12);
+    --shadow-card: 0 3px 8px rgba(44, 30, 22, 0.16);
+    --radius-md: 12px;
+    --radius-lg: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "PingFang TC", "Microsoft JhengHei", serif;
+    background-color: var(--bg-parchment);
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 80% 85%, rgba(192, 57, 43, 0.07) 0%, transparent 45%);
+    color: var(--ink-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Decorative Header */
+  .top-banner {
+    background: linear-gradient(135deg, #4a2c18 0%, #6d3f21 50%, #4a2c18 100%);
+    color: #fdf6e3;
+    padding: 10px 16px;
+    border-bottom: 3px solid var(--gold-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-title h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+    color: #ffe082;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  .brand-sub {
+    font-size: 0.72rem;
+    color: #e6d5b8;
+    display: block;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: 1px solid var(--gold-border);
+    background: var(--bg-paper);
+    color: var(--ink-dark);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.16);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #d4a038, #b57f1d);
+    color: #fff;
+    border-color: #8f6110;
+  }
+
+  .btn-red {
+    background: linear-gradient(135deg, #c0392b, #96281b);
+    color: #fff;
+    border-color: #781e14;
+  }
+
+  .btn-green {
+    background: linear-gradient(135deg, #27ae60, #1e8449);
+    color: #fff;
+    border-color: #145a32;
+  }
+
+  .btn-sm {
+    padding: 4px 9px;
+    font-size: 0.78rem;
+  }
+
+  .btn-banner {
+    background: rgba(255, 248, 231, 0.14);
+    color: #ffe082;
+    border-color: rgba(255, 224, 130, 0.45);
+  }
+
+  .btn-banner:hover {
+    background: rgba(255, 248, 231, 0.25);
+  }
+
+  /* Lobby Screen */
+  .lobby-container {
+    max-width: 880px;
+    margin: 22px auto;
+    padding: 0 14px 40px;
+  }
+
+  .scroll-hero {
+    background: var(--bg-paper);
+    border: 2px solid var(--gold-border);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  .scroll-hero::before {
+    content: "「處處皆可為師・不執著對立・行解並重」";
+    display: inline-block;
+    background: #6d3f21;
+    color: #ffe082;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    border: 1px solid var(--gold-primary);
+  }
+
+  .scroll-hero h2 {
+    margin: 6px 0 8px;
+    font-size: 1.75rem;
+    color: #4a2c18;
+    letter-spacing: 2px;
+  }
+
+  .scroll-hero p {
+    margin: 0 auto;
+    max-width: 640px;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    text-align: left;
+  }
+
+  .pillar-card {
+    background: var(--bg-card);
+    border: 1px solid #dfd1b8;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .pillar-card strong {
+    display: block;
+    color: #7c3f1d;
+    font-size: 0.88rem;
+    margin-bottom: 3px;
+  }
+
+  .pillar-card span {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+    display: block;
+  }
+
+  .mode-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    justify-content: center;
+  }
+
+  .mode-tab {
+    flex: 1;
+    max-width: 260px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid #d5c4a1;
+    background: var(--bg-paper);
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    transition: all 0.2s;
+  }
+
+  .mode-tab.active {
+    border-color: var(--gold-primary);
+    background: #fff9eb;
+    color: #4a2c18;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .setup-panel {
+    background: var(--bg-paper);
+    border: 2px solid var(--gold-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .form-group {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #5c3a21;
+  }
+
+  input[type="text"], select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #cbb692;
+    border-radius: 8px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink-dark);
+  }
+
+  input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+  }
+
+  .player-slot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+
+  .player-slot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fffdf8;
+    border: 1px solid #dfd1b8;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+
+  .pawn-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+
+  .online-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 680px) {
+    .online-box {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .online-card {
+    background: #fffdf8;
+    border: 1.5px solid #dfd1b8;
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .online-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: #4a2c18;
+  }
+
+  .room-code-display {
+    font-family: monospace;
+    font-size: 1.55rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    background: #f3e6c8;
+    border: 2px dashed var(--gold-border);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    color: #4a2c18;
+    margin: 10px 0;
+    user-select: all;
+  }
+
+  /* Main Game Layout */
+  .game-workspace {
+    display: none;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .game-workspace.active {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .game-workspace.active {
+      grid-template-columns: 1fr;
+      padding-bottom: 90px;
+    }
+  }
+
+  /* Map Board Container */
+  .board-panel {
+    background: var(--bg-paper);
+    border: 2px solid var(--gold-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .board-toolbar {
+    background: #efe3c8;
+    padding: 8px 12px;
+    border-bottom: 1px solid #d5c29d;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .stage-pills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .stage-pill {
+    font-size: 0.74rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: 1px solid #c5b089;
+    background: #fffdf8;
+    cursor: pointer;
+    color: var(--ink-dark);
+  }
+
+  .stage-pill.active {
+    background: #6d3f21;
+    color: #ffe082;
+    border-color: #4a2c18;
+  }
+
+  .map-viewport {
+    width: 100%;
+    height: 610px;
+    overflow: auto;
+    position: relative;
+    background:
+      radial-gradient(circle at 50% 50%, #fbf5e6 0%, #efe2c4 100%);
+    touch-action: pan-x pan-y;
+  }
+
+  @media (max-width: 960px) {
+    .map-viewport {
+      height: 410px;
+    }
+  }
+
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 7px 12px;
+    background: #f8f1e1;
+    border-top: 1px solid #dfd0b4;
+    font-size: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+
+  /* Control & Player Dashboard */
+  .dashboard-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-box {
+    background: var(--bg-paper);
+    border: 1.5px solid var(--gold-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2d4b7;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+
+  .card-box-header h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #4a2c18;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Players Strip */
+  .players-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+  }
+
+  .player-mini {
+    background: #fffdf8;
+    border: 1.5px solid #dfd1b8;
+    border-radius: 10px;
+    padding: 8px 10px;
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .player-mini.current-turn {
+    border-color: var(--gold-primary);
+    background: #fff8e6;
+    box-shadow: 0 0 0 2px rgba(197, 146, 46, 0.28);
+  }
+
+  .player-mini-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+    font-size: 0.86rem;
+    margin-bottom: 4px;
+  }
+
+  .player-mini-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .cat-badges {
+    display: flex;
+    gap: 3px;
+    margin-top: 5px;
+  }
+
+  .cat-pip {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #e5dccb;
+  }
+
+  .cat-pip.earned-monk { background: var(--cat-monk); }
+  .cat-pip.earned-world { background: var(--cat-world); }
+  .cat-pip.earned-ascetic { background: var(--cat-ascetic); }
+  .cat-pip.earned-youth { background: var(--cat-youth); }
+
+  /* Balance Scale (行解天平盤) */
+  .scale-container {
+    background: #fffdf8;
+    border: 1px solid #e0d2b8;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  .scale-track {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 3px;
+    margin-bottom: 6px;
+  }
+
+  .scale-step {
+    height: 22px;
+    border-radius: 4px;
+    background: #ede3cf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #7c6855;
+    border: 1px solid #d8c8aa;
+  }
+
+  .scale-step.danger {
+    background: #fbe9e7;
+    border-color: #ef9a9a;
+  }
+
+  .scale-step.center {
+    border: 1.5px solid var(--gold-primary);
+    background: #fcf3cf;
+  }
+
+  .scale-step.active-marker {
+    background: #4a2c18;
+    color: #ffe082;
+    transform: scale(1.08);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    z-index: 2;
+  }
+
+  .scale-status-text {
+    font-size: 0.78rem;
+    text-align: center;
+    color: var(--ink-muted);
+  }
+
+  .scale-status-text.warn {
+    color: var(--xing-red);
+    font-weight: bold;
+  }
+
+  /* Hand Cards */
+  .hand-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 86px;
+  }
+
+  .game-card {
+    width: calc(33.333% - 6px);
+    min-width: 96px;
+    border-radius: 10px;
+    padding: 8px 9px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.16s ease;
+    position: relative;
+    user-select: none;
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (max-width: 480px) {
+    .game-card {
+      width: calc(50% - 4px);
+    }
+  }
+
+  .game-card.type-xing {
+    background: linear-gradient(160deg, #fff6f5 0%, #fde3e0 100%);
+    border-color: #e6a199;
+  }
+
+  .game-card.type-jie {
+    background: linear-gradient(160deg, #f3fbf6 0%, #dcf2e5 100%);
+    border-color: #96d1b0;
+  }
+
+  .game-card.selected {
+    transform: translateY(-6px);
+    border-color: #4a2c18;
+    box-shadow: 0 6px 14px rgba(74, 44, 24, 0.28);
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+
+  .type-xing .card-tag {
+    background: var(--xing-red);
+    color: #fff;
+  }
+
+  .type-jie .card-tag {
+    background: var(--jie-green);
+    color: #fff;
+  }
+
+  .card-name {
+    font-weight: bold;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .card-desc {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    line-height: 1.3;
+    display: block;
+  }
+
+  /* Action Bar */
+  .action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .action-buttons .btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 12px;
+  }
+
+  /* Event Log */
+  .log-box {
+    max-height: 155px;
+    overflow-y: auto;
+    background: #fffdf8;
+    border: 1px solid #e0d2b8;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .log-entry {
+    border-bottom: 1px dashed #ebe0cc;
+    padding: 3px 0;
+  }
+
+  .log-entry:last-child {
+    border-bottom: none;
+  }
+
+  /* Quick Reactions Bar */
+  .reaction-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .toast-banner {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(58, 33, 18, 0.95);
+    color: #ffe082;
+    padding: 9px 18px;
+    border-radius: 24px;
+    border: 1.5px solid var(--gold-primary);
+    font-size: 0.88rem;
+    z-index: 200;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    text-align: center;
+    max-width: 90vw;
+  }
+
+  .toast-banner.show {
+    opacity: 1;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(34, 21, 13, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 120;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--bg-paper);
+    border: 2.5px solid var(--gold-primary);
+    border-radius: var(--radius-lg);
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    position: relative;
+  }
+
+  .advisor-badge {
+    display: inline-block;
+    color: #fff;
+    font-size: 0.76rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  .dharma-quote {
+    background: #f6ebd4;
+    border-left: 4px solid var(--gold-primary);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: #4a2c18;
+    margin: 10px 0;
+    line-height: 1.55;
+  }
+
+  .trial-req-box {
+    background: #fffdf8;
+    border: 1.5px solid #d8c5a3;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+  }
+
+  .req-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .req-pill {
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.85rem;
+  }
+
+  .req-xing {
+    background: var(--xing-bg);
+    color: var(--xing-red);
+    border: 1px solid #e6a199;
+  }
+
+  .req-jie {
+    background: var(--jie-bg);
+    color: var(--jie-green);
+    border: 1px solid #96d1b0;
+  }
+
+  .req-reward {
+    background: #fcf3cf;
+    color: #8a5a00;
+    border: 1px solid var(--gold-primary);
+  }
+
+  /* Node pulse animation */
+  @keyframes nodePulse {
+    0% { stroke-width: 2.5px; r: 15; }
+    50% { stroke-width: 5px; r: 17.5; }
+    100% { stroke-width: 2.5px; r: 15; }
+  }
+
+  .reachable-node circle.node-bg {
+    animation: nodePulse 1.5s infinite ease-in-out;
+    cursor: pointer;
+  }
+
+  .advisor-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .gallery-item {
+    background: #fffdf8;
+    border: 1px solid #dfd1b8;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-banner">
+  <div class="brand-title">
+    <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="16" fill="#ffe082" fill-opacity="0.2" stroke="#ffe082" stroke-width="1.8"/>
+      <path d="M18 7C14 13 11 17 18 27C25 17 22 13 18 7Z" fill="#ffe082"/>
+      <path d="M11 16C9 20 11 24 18 27C15 22 14 19 11 16Z" fill="#ffca28"/>
+      <path d="M25 16C27 20 25 24 18 27C21 22 22 19 25 16Z" fill="#ffca28"/>
+    </svg>
+    <div>
+      <h1>善財童子五十三參：求法行旅</h1>
+      <span class="brand-sub">非大富翁機制・網狀路徑與行解並重策略桌遊（2～5人）</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-banner btn-sm" onclick="openModal('rulesModal')">📜 求法規則</button>
+    <button class="btn btn-banner btn-sm" onclick="openGalleryModal()">🪷 五十三參圖鑑</button>
+    <button class="btn btn-banner btn-sm" id="btnBackLobby" style="display:none;" onclick="confirmReturnLobby()">🏠 返回大廳</button>
+  </div>
+</header>
+
+<div id="toastBanner" class="toast-banner"></div>
+
+<!-- LOBBY VIEW -->
+<main id="lobbyView" class="lobby-container">
+  <section class="scroll-hero">
+    <h2>南詢五十三參・行解圓融之旅</h2>
+    <p>
+      玩家化身求法童子，不靠擲骰走格子，而是透過<strong>「網狀路徑自主擇路」</strong>與<strong>「行解天平平衡」</strong>，
+      在發心、歷練、慈悲、觀照、圓滿五大階段中參訪五十三位善知識，廣納百川、轉化煩惱，最終抵達<strong>彌勒樓閣與普賢願海</strong>！
+    </p>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <strong>1. 網狀行旅・自主擇路</strong>
+        <span>消耗「行」卡在53個互連節點中自由規劃路線，無骰子運氣束縛。</span>
+      </div>
+      <div class="pillar-card">
+        <strong>2. 參訪聞法・各顯智慧</strong>
+        <span>抵達節點參訪善知識，依其身分（菩薩、船師、外道、童子等）完成考驗獲印記。</span>
+      </div>
+      <div class="pillar-card">
+        <strong>3. 行解並重・修持平衡</strong>
+        <span>「行」與「解」差距若達 3 格以上（失衡），將無法跨入高階階段或親近大菩薩！</span>
+      </div>
+      <div class="pillar-card">
+        <strong>4. 圓融不二・轉化煩惱</strong>
+        <span>收集四類善知識獲「廣納百川」加成；遇苦行外道可將執著轉化為菩提功德。</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="mode-tabs">
+    <div class="mode-tab active" id="tabLocal" onclick="switchLobbyMode('local')">
+      🎮 本機同樂 / AI 陪練<br><small style="font-weight:normal;">單機輪流或與智能童子對弈</small>
+    </div>
+    <div class="mode-tab" id="tabOnline" onclick="switchLobbyMode('online')">
+      🌐 線上連線法會（2～5人）<br><small style="font-weight:normal;">手機與電腦跨裝置輸入房號共修</small>
+    </div>
+  </div>
+
+  <!-- LOCAL / AI SETUP -->
+  <section id="localSetupPanel" class="setup-panel">
+    <div class="form-row">
+      <div class="form-group">
+        <label>求法同行人數（2～5人）</label>
+        <select id="localPlayerCount" onchange="renderLocalSlots()">
+          <option value="2">2 人同行</option>
+          <option value="3" selected>3 人同行</option>
+          <option value="4">4 人同行</option>
+          <option value="5">5 人圓滿法會</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>行旅長度模式</label>
+        <select id="gamePaceSelect">
+          <option value="standard" selected>標準五十三參（完整 53 節點）</option>
+          <option value="fast">精進速參（起始多 2 張牌、移動更輕快）</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="localSlotsContainer" class="player-slot-list"></div>
+
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn btn-gold" style="padding:12px 32px; font-size:1.05rem;" onclick="startLocalGame()">
+        🪷 啟程求法（開始遊戲）
+      </button>
+    </div>
+  </section>
+
+  <!-- ONLINE MULTIPLAYER SETUP -->
+  <section id="onlineSetupPanel" class="setup-panel" style="display:none;">
+    <div class="form-row">
+      <div class="form-group">
+        <label>您的求法法號（顯示名稱）</label>
+        <input type="text" id="onlineMyName" value="善財童子" maxlength="10" placeholder="請輸入法號">
+      </div>
+      <div class="form-group">
+        <label>連線狀態</label>
+        <div id="peerStatusBadge" style="padding:9px 12px; background:#f4ebd9; border-radius:8px; font-size:0.86rem; border:1px solid #d5c4a1;">
+          ⏳ 準備就緒，可建立或加入房間
+        </div>
+      </div>
+    </div>
+
+    <div class="online-box">
+      <!-- Host Card -->
+      <div class="online-card">
+        <h3>🏮 主持法會（建立房間）</h3>
+        <p style="font-size:0.82rem; color:var(--ink-muted); margin:0 0 8px;">
+          建立線上房間後，將「房間代碼」分享給 1～4 位朋友，朋友用手機或電腦開啟本網頁輸入代碼即可連線！
+        </p>
+        <button class="btn btn-gold" id="btnCreateRoom" style="width:100%;" onclick="createOnlineRoom()">
+          ✨ 建立線上房間
+        </button>
+
+        <div id="hostRoomInfo" style="display:none;">
+          <div class="room-code-display" id="hostRoomCode">----</div>
+          <div style="display:flex; gap:6px; margin-bottom:10px;">
+            <button class="btn btn-sm" style="flex:1;" onclick="copyRoomInvite()">📋 複製房號與邀請訊息</button>
+            <button class="btn btn-sm" onclick="addOnlineBot()">🤖 加入AI同行</button>
+          </div>
+          <div style="font-size:0.8rem; font-weight:bold; margin-bottom:4px;">已入座參訪者（2～5人可開局）：</div>
+          <div id="onlineLobbyMembers" class="player-slot-list"></div>
+          <button class="btn btn-green" id="btnStartOnline" style="width:100%; padding:10px;" onclick="hostStartOnlineGame()" disabled>
+            🪷 全員就緒・啟程求法
+          </button>
+        </div>
+      </div>
+
+      <!-- Join Card -->
+      <div class="online-card">
+        <h3>🚶 隨喜參學（加入房間）</h3>
+        <p style="font-size:0.82rem; color:var(--ink-muted); margin:0 0 8px;">
+          輸入房主分享的 4 碼房間代號（不限同一 Wi-Fi，手機 4G/5G 與電腦皆可互通）。
+        </p>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label>輸入房間代碼</label>
+          <input type="text" id="joinRoomInput" placeholder="例如：A7K9" maxlength="8" style="text-transform:uppercase; font-family:monospace; font-size:1.1rem; letter-spacing:2px;">
+        </div>
+        <button class="btn btn-green" id="btnJoinRoom" style="width:100%;" onclick="joinOnlineRoom()">
+          🔗 連線加入法會
+        </button>
+
+        <div id="guestWaitingInfo" style="display:none; margin-top:12px;">
+          <div style="background:#e8f6ee; border:1px solid #82c9a0; padding:10px; border-radius:8px; font-size:0.85rem; color:#1b5e20;">
+            ✅ 已成功連線至法會！等待房主開啟行程...
+          </div>
+          <div id="guestLobbyMembers" class="player-slot-list" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- GAME WORKSPACE -->
+<main id="gameWorkspace" class="game-workspace">
+  <!-- LEFT: 53-NODE NETWORK BOARD -->
+  <section class="board-panel">
+    <div class="board-toolbar">
+      <div class="stage-pills" id="stageFilterPills">
+        <button class="stage-pill active" onclick="focusStage(0, this)">全圖總覽</button>
+        <button class="stage-pill" onclick="focusStage(1, this)">一・發心(1-10)</button>
+        <button class="stage-pill" onclick="focusStage(2, this)">二・歷練(11-22)</button>
+        <button class="stage-pill" onclick="focusStage(3, this)">三・慈悲(23-34)</button>
+        <button class="stage-pill" onclick="focusStage(4, this)">四・觀照(35-46)</button>
+        <button class="stage-pill" onclick="focusStage(5, this)">五・圓滿(47-53)</button>
+      </div>
+      <button class="btn btn-sm" onclick="scrollToCurrentPlayer()">📍 定位當前童子</button>
+    </div>
+
+    <div class="map-viewport" id="mapViewport">
+      <svg id="boardSvg" width="1180" height="720" viewBox="0 0 1180 720"></svg>
+    </div>
+
+    <div class="map-legend">
+      <div class="legend-items">
+        <span><i class="legend-dot" style="background:var(--cat-monk)"></i>出家與菩薩</span>
+        <span><i class="legend-dot" style="background:var(--cat-world)"></i>世間各階層</span>
+        <span><i class="legend-dot" style="background:var(--cat-ascetic)"></i>特殊與苦行</span>
+        <span><i class="legend-dot" style="background:var(--cat-youth)"></i>童子與天神</span>
+      </div>
+      <span style="color:var(--ink-muted);">點擊地圖節點可查看善知識或移動前往</span>
+    </div>
+  </section>
+
+  <!-- RIGHT: PLAYER DASHBOARD & CONTROLS -->
+  <section class="dashboard-panel">
+    <!-- 1. All Players Status -->
+    <div class="card-box">
+      <div class="card-box-header">
+        <h3>👥 求法同行者與參訪手札</h3>
+        <span id="turnIndicatorBadge" style="font-size:0.8rem; font-weight:bold; color:#7c3f1d;">第 1 輪</span>
+      </div>
+      <div id="playersStrip" class="players-strip"></div>
+    </div>
+
+    <!-- 2. Active Player Balance Scale (行解天平盤) -->
+    <div class="card-box">
+      <div class="card-box-header">
+        <h3>⚖️ 行解天平盤（修持平衡）</h3>
+        <span id="balanceScoreTag" style="font-size:0.78rem; color:#8a5a00; font-weight:bold;">中道圓融 +12分</span>
+      </div>
+      <div class="scale-container">
+        <div class="scale-labels">
+          <span style="color:var(--xing-red);">◀ 偏重於「行」(實踐)</span>
+          <span style="color:#8a5a00;">中道 (0)</span>
+          <span style="color:var(--jie-green);">偏重於「解」(智慧) ▶</span>
+        </div>
+        <div class="scale-track" id="scaleTrack"></div>
+        <div class="scale-status-text" id="scaleStatusText">
+          目前處於平衡狀態（|差距| ≤ 2），可自由參訪大菩薩與晉升下一求法階段。
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Hand Cards & Turn Actions -->
+    <div class="card-box">
+      <div class="card-box-header">
+        <h3 id="handOwnerTitle">🃏 行解手牌區</h3>
+        <span id="selectedCardsInfo" style="font-size:0.78rem; color:var(--ink-muted);">已選：0 行 / 0 解</span>
+      </div>
+
+      <div id="turnPromptBox" style="background:#f7edd7; border-radius:8px; padding:8px 10px; font-size:0.83rem; margin-bottom:10px; border-left:3px solid var(--gold-primary);">
+        請選擇行動：點選「行」卡後點擊地圖相鄰節點移動，或點擊「靜心調息」補牌並校正天平。
+      </div>
+
+      <div id="handGrid" class="hand-grid"></div>
+
+      <div class="action-buttons" id="actionButtons">
+        <button class="btn btn-red" id="btnMoveAction" onclick="promptMapMove()">
+          🚶 啟程前行（需選1~2張行卡）
+        </button>
+        <button class="btn btn-green" id="btnMeditateAction" onclick="doMeditateAction()">
+          🧘 靜心調息（補2牌＋校正天平）
+        </button>
+        <button class="btn" id="btnVisitCurrentAction" onclick="openCurrentNodeTrial()">
+          🪷 參訪當前節點善知識
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. Dharma Log & Reactions -->
+    <div class="card-box">
+      <div class="card-box-header">
+        <h3>📖 求法行旅紀錄</h3>
+        <span id="roomTagInGame" style="font-size:0.76rem; color:var(--ink-muted);">本機法會</span>
+      </div>
+      <div id="logBox" class="log-box"></div>
+      <div class="reaction-bar">
+        <button class="btn btn-sm" onclick="sendReaction('🙏 隨喜讚嘆！')">🙏 隨喜讚嘆</button>
+        <button class="btn btn-sm" onclick="sendReaction('⚖️ 行解並重，善哉！')">⚖️ 行解並重</button>
+        <button class="btn btn-sm" onclick="sendReaction('🪷 處處皆可為師！')">🪷 處處皆為師</button>
+        <button class="btn btn-sm" onclick="sendReaction('✨ 願同登普賢願海！')">✨ 普賢願海</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ADVISOR ENCOUNTER / TRIAL MODAL -->
+<div id="trialModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div>
+        <span id="modalAdvisorCat" class="advisor-badge">出家與菩薩</span>
+        <h2 id="modalAdvisorTitle" style="margin:2px 0 4px; font-size:1.3rem; color:#3e2723;">第 1 參・文殊師利菩薩</h2>
+        <div id="modalAdvisorStage" style="font-size:0.8rem; color:var(--ink-muted);">階段一：發心 ・ 節點 #1</div>
+      </div>
+      <button class="btn btn-sm" onclick="closeModal('trialModal')">✕ 暫緩</button>
+    </div>
+
+    <div id="modalAdvisorQuote" class="dharma-quote">
+      「善男子，汝已發阿耨多羅三藐三菩提心，當親近善知識，行解並重，莫生疲厭。」
+    </div>
+
+    <div class="trial-req-box">
+      <div style="font-weight:bold; font-size:0.9rem; color:#4a2c18;">📋 參學考驗與功德印記：</div>
+      <div class="req-pills" id="modalReqPills"></div>
+      <div id="modalSpecialNote" style="font-size:0.8rem; color:var(--ink-muted); margin-top:8px; line-height:1.45;"></div>
+    </div>
+
+    <div id="modalHandSelectorArea">
+      <div style="font-size:0.84rem; font-weight:bold; margin-bottom:6px; color:#4a2c18;">
+        請點選要交付的手牌（目前手牌）：
+      </div>
+      <div id="modalHandGrid" class="hand-grid" style="margin-bottom:12px;"></div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button class="btn btn-gold" id="btnCompleteTrial" style="flex:1; padding:10px;" onclick="submitAdvisorTrial('normal')">
+        🪷 交付行解・圓滿此參
+      </button>
+      <button class="btn btn-red" id="btnTransformAffliction" style="flex:1; padding:10px; display:none;" onclick="submitAdvisorTrial('transform')">
+        🔥 圓融不二・轉化煩惱（棄任意2牌校平天平2格）
+      </button>
+      <button class="btn" id="btnSkipTrial" onclick="finishTurnAfterAction('僅作禮拜問訊，未行參學考驗。')">
+        🙏 禮拜離去（結束回合）
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- RULES MODAL -->
+<div id="rulesModal" class="modal-backdrop">
+  <div class="modal-card" style="max-width:680px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0; font-size:1.25rem; color:#4a2c18;">📜 善財童子五十三參：求法行旅規則指南</h2>
+      <button class="btn btn-sm" onclick="closeModal('rulesModal')">✕ 關閉</button>
+    </div>
+    <div style="font-size:0.88rem; line-height:1.65; color:var(--ink-dark);">
+      <p><strong>【核心精神】</strong>「處處皆可為師・不執著對立・行解並重」。玩家不擲骰子，而是運用手牌在 53 個互連的善知識節點中自主規劃路線。</p>
+      <p><strong>【回合四步驟】</strong></p>
+      <ol style="padding-left:20px; margin:6px 0;">
+        <li><strong>啟程思維</strong>：選取 1 張「行」卡可沿連線前進 1 步；選取 2 張「行」卡可跨越前進 2 步。亦可不移動，直接選擇「靜心調息」補 2 張牌並向中道校正 1 格天平。</li>
+        <li><strong>抵達參訪</strong>：抵達新節點後，開啟該位善知識的法門考驗。</li>
+        <li><strong>行解實踐</strong>：依善知識要求支付對應數量的「行」卡（實踐）與「解」卡（智慧）。每次打出「行」卡天平左移 1 格，打出「解」卡天平右移 1 格。</li>
+        <li><strong>獲取印記與沉澱</strong>：通過考驗獲得「菩提智慧印記」、記錄善知識類別於「參訪手札」，並自動補牌至手牌上限（5 張）。</li>
+      </ol>
+      <p><strong>【行解天平限制】</strong>若天平偏離中心達 <strong>3 格或以上（|天平| ≥ 3）</strong>，代表執著偏廢，將<strong>無法跨入下一求法階段</strong>，也<strong>無法參學「出家與菩薩」類善知識</strong>，必須先透過打出另一屬性卡牌、靜心調息或「圓融不二」轉化煩惱來恢復平衡！</p>
+      <p><strong>【終局與菩提功德計分】</strong>當任一玩家抵達第 53 參<strong>「彌勒樓閣與普賢願海」</strong>並完成參拜時，該輪結束後進行總結算：<br>
+      <strong>總功德分 ＝ 菩提智慧印記積分 ＋ 行解平衡獎勵（0格+12 / 1格+8 / 2格+4） ＋ 廣納百川加成（每集齊4類不同身分善知識 +10分）</strong>。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 53 ADVISORS GALLERY MODAL -->
+<div id="galleryModal" class="modal-backdrop">
+  <div class="modal-card" style="max-width:780px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0; font-size:1.25rem; color:#4a2c18;">🪷 五十三位善知識圖鑑</h2>
+      <button class="btn btn-sm" onclick="closeModal('galleryModal')">✕ 關閉</button>
+    </div>
+    <div id="galleryGrid" class="advisor-gallery-grid"></div>
+  </div>
+</div>
+
+<!-- VICTORY / ENDGAME MODAL -->
+<div id="victoryModal" class="modal-backdrop">
+  <div class="modal-card" style="max-width:620px; text-align:center;">
+    <span class="advisor-badge" style="background:var(--gold-primary);">圓滿功德・共享法喜</span>
+    <h2 style="margin:6px 0 8px; font-size:1.45rem; color:#4a2c18;">🌸 彌勒樓閣現前・普賢願海圓滿 🌸</h2>
+    <p style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:14px;">
+      善財童子歷經五十三參，行解圓融，廣納百川，諸位同行者功德圓滿！
+    </p>
+    <div id="scoreboardContainer" style="text-align:left; margin-bottom:16px;"></div>
+    <button class="btn btn-gold" style="padding:10px 26px;" onclick="returnToLobby()">🏠 返回求法大廳</button>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. COMPLETE DATA OF ALL 53 GOOD KNOWING ADVISORS (五十三位善知識)
+// Categories: 'monk' (出家與菩薩), 'world' (世間各階層), 'ascetic' (特殊與苦行), 'youth' (童子與天神)
+// ============================================================================
+const CATEGORY_META = {
+  monk:    { label: '出家與菩薩', color: '#7b1fa2' },
+  world:   { label: '世間各階層', color: '#1565c0' },
+  ascetic: { label: '特殊與苦行', color: '#bf360c' },
+  youth:   { label: '童子與天神', color: '#00838f' }
+};
+
+const STAGE_META = {
+  1: { name: '階段一：發心', range: [1, 10], color: '#8d6e63' },
+  2: { name: '階段二：歷練', range: [11, 22], color: '#a1887f' },
+  3: { name: '階段三：慈悲', range: [23, 34], color: '#795548' },
+  4: { name: '階段四：觀照', range: [35, 46], color: '#5d4037' },
+  5: { name: '階段五：圓滿', range: [47, 53], color: '#4e342e' }
+};
+
+const ADVISORS_53 = [
+  // STAGE 1: 發心 (1-10)
+  { id: 1,  name: '文殊師利菩薩（初見）', cat: 'monk', stage: 1, xing: 0, jie: 1, pts: 4, quote: '「善男子，汝已發菩提心，當南行求訪善知識，莫生疲懈。」', special: '啟程指引：完成後額外抽 1 張牌。' },
+  { id: 2,  name: '德雲比丘', cat: 'monk', stage: 1, xing: 1, jie: 1, pts: 5, quote: '「於妙高峰頂經行念佛，見一切諸佛如雲興起。」', special: '念佛三昧：天平向中心校正 1 格。' },
+  { id: 3,  name: '海雲比丘', cat: 'monk', stage: 1, xing: 0, jie: 2, pts: 5, quote: '「觀大海深廣無量，思惟諸佛法海亦復如是。」', special: '法海觀照：獲得額外 1 點智慧印記。' },
+  { id: 4,  name: '善住比丘', cat: 'monk', stage: 1, xing: 2, jie: 0, pts: 5, quote: '「虛空無礙，神通自在，於一切處無所執著。」', special: '無礙行履：下次移動少消耗 1 點行。' },
+  { id: 5,  name: '彌伽大士', cat: 'world', stage: 1, xing: 1, jie: 1, pts: 5, quote: '「輪字莊嚴法門，於一切語言文字中悟入實相。」', special: '世間妙語：抽 1 張牌。' },
+  { id: 6,  name: '解脫長者', cat: 'world', stage: 1, xing: 1, jie: 1, pts: 5, quote: '「十方如來皆悉現前，心無所著即真解脫。」', special: '無著自在：天平向中心校正 1 格。' },
+  { id: 7,  name: '海幢比丘', cat: 'monk', stage: 1, xing: 1, jie: 2, pts: 6, quote: '「定中現無量三昧門，普雨法雨潤澤眾生。」', special: '禪定法雨：抽 1 張牌。' },
+  { id: 8,  name: '休捨優婆夷', cat: 'world', stage: 1, xing: 2, jie: 0, pts: 5, quote: '「見者歡喜，離諸憂惱，莊嚴園林皆成法界。」', special: '離憂歡喜：額外 +1 智慧印記。' },
+  { id: 9,  name: '毗目瞿沙仙人', cat: 'ascetic', stage: 1, xing: 2, jie: 0, pts: 6, quote: '「執手摩頂，令見十方諸佛無盡莊嚴刹海。」', special: '仙人加持：可使用「圓融轉化」化解偏執。' },
+  { id: 10, name: '勝熱婆羅門', cat: 'ascetic', stage: 1, xing: 2, jie: 1, pts: 7, quote: '「投身火聚、登刀山，於極苦行中破除身見執著！」', special: '火聚煉心：極佳的「圓融轉化」節點！' },
+
+  // STAGE 2: 歷練 (11-22)
+  { id: 11, name: '慈行童女', cat: 'youth', stage: 2, xing: 0, jie: 2, pts: 6, quote: '「宮殿樓閣鏡像莊嚴，一切法門皆從慈心流出。」', special: '童真慈心：天平向中心校正 1 格。' },
+  { id: 12, name: '善見比丘', cat: 'monk', stage: 2, xing: 2, jie: 1, pts: 6, quote: '「少年比丘經行林間，一念普見無量佛剎。」', special: '清淨眼目：抽 1 張牌。' },
+  { id: 13, name: '自在主童子', cat: 'youth', stage: 2, xing: 2, jie: 0, pts: 6, quote: '「聚沙為戲，精通書數算印，世間技藝皆入佛智。」', special: '善巧算印：額外 +1 智慧印記。' },
+  { id: 14, name: '具足優婆夷', cat: 'world', stage: 2, xing: 1, jie: 1, pts: 6, quote: '「一器無盡食，飽滿一切眾生而無損減。」', special: '無盡法食：抽 2 張牌。' },
+  { id: 15, name: '明智居士', cat: 'world', stage: 2, xing: 1, jie: 2, pts: 7, quote: '「於市井寶藏中施無盡福，財法二施等無差別。」', special: '福智雙運：天平向中心校正 1 格。' },
+  { id: 16, name: '法寶髻長者', cat: 'world', stage: 2, xing: 2, jie: 1, pts: 7, quote: '「十層高樓層層皆是布施波羅蜜，登高方見法界。」', special: '高樓遠眺：額外 +1 智慧印記。' },
+  { id: 17, name: '普眼長者（醫師）', cat: 'world', stage: 2, xing: 1, jie: 2, pts: 7, quote: '「善調百藥療眾生病，亦以法藥滅除貪瞋癡疾。」', special: '妙手回春：天平立即歸零（完全平衡）！' },
+  { id: 18, name: '無厭足王', cat: 'world', stage: 2, xing: 3, jie: 0, pts: 8, quote: '「示現嚴峻王法折伏惡行，實則大悲護念眾生。」', special: '威德折伏：考驗重「行」，通過獲高分！' },
+  { id: 19, name: '大光王', cat: 'world', stage: 2, xing: 1, jie: 2, pts: 7, quote: '「大慈為幢，治國如法，令城邑萬民安住善道。」', special: '大慈幢相：抽 1 張牌。' },
+  { id: 20, name: '不動優婆夷', cat: 'world', stage: 2, xing: 0, jie: 3, pts: 8, quote: '「求一切法無厭足，心如金剛不為五欲所動。」', special: '金剛不動：考驗重「解」，通過獲高分！' },
+  { id: 21, name: '遍行外道', cat: 'ascetic', stage: 2, xing: 2, jie: 2, pts: 8, quote: '「身處外道威儀，隨順世間而行菩薩無礙大行。」', special: '破除成見：可使用「圓融轉化」將障礙化為功德！' },
+  { id: 22, name: '鬻香長者', cat: 'world', stage: 2, xing: 1, jie: 1, pts: 6, quote: '「善調諸香，一香普薰十方，令聞者心生清淨。」', special: '戒定真香：天平向中心校正 1 格。' },
+
+  // STAGE 3: 慈悲 (23-34)
+  { id: 23, name: '婆施羅船師', cat: 'world', stage: 3, xing: 3, jie: 1, pts: 8, quote: '「善知海潮風向與寶洲路徑，運載眾生度生死海。」', special: '大海領航：抽 2 張牌。' },
+  { id: 24, name: '無上勝長者', cat: 'world', stage: 3, xing: 1, jie: 2, pts: 7, quote: '「善調紛爭，令一切眾生離諸怨恨、和合共住。」', special: '息諍和合：天平向中心校正 1 格。' },
+  { id: 25, name: '師子頻申比丘尼', cat: 'monk', stage: 3, xing: 2, jie: 2, pts: 8, quote: '「日光園中說法如師子吼，震醒一切沉迷眾生。」', special: '師子吼音：額外 +2 智慧印記。' },
+  { id: 26, name: '婆須蜜多女', cat: 'world', stage: 3, xing: 2, jie: 2, pts: 8, quote: '「示現絕世容顏度貪欲眾生，離欲清淨即真法界。」', special: '轉欲為智：可使用「圓融轉化」化解執著！' },
+  { id: 27, name: '鞞瑟胝羅居士', cat: 'world', stage: 3, xing: 1, jie: 2, pts: 7, quote: '「供養栴檀座佛塔，悟入諸佛涅槃無盡法門。」', special: '供塔功德：抽 1 張牌。' },
+  { id: 28, name: '觀自在菩薩', cat: 'monk', stage: 3, xing: 2, jie: 2, pts: 9, quote: '「補怛洛迦山大悲光明，尋聲救苦，令諸眾生離怖畏。」', special: '大悲甘露：天平歸零且額外 +2 智慧印記！' },
+  { id: 29, name: '正趣菩薩', cat: 'monk', stage: 3, xing: 3, jie: 1, pts: 8, quote: '「從東方妙藏世界疾行而至，普門速疾利益眾生。」', special: '普門速疾：抽 2 張牌。' },
+  { id: 30, name: '大天神', cat: 'youth', stage: 3, xing: 2, jie: 1, pts: 7, quote: '「手捧四海水洗浴供養，示現施捨無量珍寶。」', special: '天界施福：額外 +1 智慧印記。' },
+  { id: 31, name: '安住地神', cat: 'youth', stage: 3, xing: 2, jie: 1, pts: 7, quote: '「大地承載萬物而不言勞，菩薩亦如是荷擔眾生。」', special: '厚德載物：天平向中心校正 1 格。' },
+  { id: 32, name: '婆珊婆演底主夜神', cat: 'ascetic', stage: 3, xing: 1, jie: 2, pts: 8, quote: '「於黑夜幽暗中放光明燈，破除眾生無明長夜。」', special: '暗夜明燈：抽 1 張牌。' },
+  { id: 33, name: '普德淨光主夜神', cat: 'ascetic', stage: 3, xing: 2, jie: 2, pts: 8, quote: '「寂靜禪定中普放淨光，覺悟一切迷夢有情。」', special: '淨光覺夢：天平向中心校正 1 格。' },
+  { id: 34, name: '喜目觀察眾生夜神', cat: 'ascetic', stage: 3, xing: 2, jie: 1, pts: 8, quote: '「大悲喜目遍觀世間，隨類應現拔苦與樂。」', special: '悲喜雙運：額外 +1 智慧印記。' },
+
+  // STAGE 4: 觀照 (35-46)
+  { id: 35, name: '普救眾生妙德夜神', cat: 'ascetic', stage: 4, xing: 2, jie: 2, pts: 9, quote: '「普現一切眾生前，令離惡道、安住菩提大願。」', special: '妙德救護：可使用「圓融轉化」化解偏執。' },
+  { id: 36, name: '寂靜音海主夜神', cat: 'ascetic', stage: 4, xing: 1, jie: 3, pts: 9, quote: '「於無邊海潮音中體證寂靜，念念出生無量法喜。」', special: '海潮寂音：抽 1 張牌。' },
+  { id: 37, name: '守護一切城主夜神', cat: 'ascetic', stage: 4, xing: 3, jie: 1, pts: 9, quote: '「守護法城令魔障不侵，甚深自在妙音普聞。」', special: '法城守護：天平向中心校正 1 格。' },
+  { id: 38, name: '開敷一切樹花夜神', cat: 'ascetic', stage: 4, xing: 2, jie: 2, pts: 9, quote: '「令一切眾生心花開敷，增長無邊清淨善根。」', special: '心花怒放：額外 +2 智慧印記。' },
+  { id: 39, name: '大願精進力救護夜神', cat: 'ascetic', stage: 4, xing: 3, jie: 2, pts: 10, quote: '「教化眾生無有疲厭，劫海精進唯為成熟有情。」', special: '大願精進：可使用「圓融轉化」化解偏執。' },
+  { id: 40, name: '妙德圓滿神', cat: 'youth', stage: 4, xing: 1, jie: 3, pts: 9, quote: '「嵐毗尼園示現菩薩誕生瑞相，萬德莊嚴圓滿。」', special: '瑞相莊嚴：天平向中心校正 1 格。' },
+  { id: 41, name: '釋迦族女瞿波', cat: 'world', stage: 4, xing: 2, jie: 2, pts: 9, quote: '「觀察一切菩薩三昧海，宿世因緣歷歷分明。」', special: '因緣明鏡：抽 2 張牌。' },
+  { id: 42, name: '摩耶夫人', cat: 'monk', stage: 4, xing: 2, jie: 3, pts: 10, quote: '「十方諸佛之母，大願智幻法門含容無盡世界。」', special: '智幻包容：天平歸零（完全平衡）！' },
+  { id: 43, name: '天主光天女', cat: 'youth', stage: 4, xing: 1, jie: 3, pts: 9, quote: '「無礙念清淨莊嚴，憶持過去無量諸佛法會。」', special: '無礙清淨：額外 +1 智慧印記。' },
+  { id: 44, name: '遍友童子師', cat: 'youth', stage: 4, xing: 2, jie: 2, pts: 9, quote: '「善巧引導童蒙入門，不自矜伐，推薦更勝明師。」', special: '謙遜引路：抽 1 張牌。' },
+  { id: 45, name: '善知眾藝童子', cat: 'youth', stage: 4, xing: 2, jie: 2, pts: 10, quote: '「唱四十二字母，字字悟入般若波羅蜜甚深法門。」', special: '般若字輪：四類手札任意補 1 缺類！' },
+  { id: 46, name: '賢勝優婆夷', cat: 'world', stage: 4, xing: 2, jie: 2, pts: 9, quote: '「無依處道場，一切處皆是修持證悟之淨土。」', special: '無依道場：天平向中心校正 1 格。' },
+
+  // STAGE 5: 圓滿 (47-53)
+  { id: 47, name: '堅固解脫長者', cat: 'world', stage: 5, xing: 2, jie: 2, pts: 10, quote: '「無著念清淨莊嚴，心如虛空不染一切塵勞。」', special: '無著清淨：抽 1 張牌。' },
+  { id: 48, name: '妙月長者', cat: 'world', stage: 5, xing: 1, jie: 3, pts: 10, quote: '「淨智光明如滿月當空，普照法界無有暗蔽。」', special: '滿月淨智：額外 +2 智慧印記。' },
+  { id: 49, name: '無勝軍長者', cat: 'world', stage: 5, xing: 3, jie: 1, pts: 10, quote: '「無盡相法門，於一微塵中見無量佛剎莊嚴。」', special: '一塵法界：天平向中心校正 1 格。' },
+  { id: 50, name: '最寂靜婆羅門', cat: 'ascetic', stage: 5, xing: 2, jie: 3, pts: 11, quote: '「誠願語法門，言行相應，三世諸佛同一真語。」', special: '真語誠願：可使用「圓融轉化」化解偏執。' },
+  { id: 51, name: '德生童子與有德童女', cat: 'youth', stage: 5, xing: 2, jie: 2, pts: 11, quote: '「幻住法門，知一切法如幻如化，行解不二雙運。」', special: '幻住雙運：天平自動歸零且抽 2 張牌！' },
+  { id: 52, name: '彌勒菩薩（彌勒樓閣）', cat: 'monk', stage: 5, xing: 3, jie: 3, pts: 13, quote: '「彈指開樓閣門，見無量重重法界，行解圓融一味！」', special: '樓閣開門：額外 +3 智慧印記！' },
+  { id: 53, name: '普賢菩薩（普賢願海）', cat: 'monk', stage: 5, xing: 3, jie: 3, pts: 16, quote: '「十大願王導歸極樂，一身充滿一切剎，五十三參至此圓滿！」', special: '終點圓滿：觸發終局結算，額外 +5 圓滿印記！' }
+];
+
+// ============================================================================
+// 2. 53-NODE DIRECTED NETWORK GRAPH (網狀路徑版圖座標與連線)
+// ============================================================================
+const NODE_POSITIONS = [
+  // Stage 1: 發心 (x: 60..250)
+  { id: 1,  x: 65,  y: 360 },
+  { id: 2,  x: 125, y: 210 }, { id: 3,  x: 125, y: 360 }, { id: 4,  x: 125, y: 510 },
+  { id: 5,  x: 190, y: 150 }, { id: 6,  x: 190, y: 290 }, { id: 7,  x: 190, y: 430 }, { id: 8,  x: 190, y: 570 },
+  { id: 9,  x: 255, y: 240 }, { id: 10, x: 255, y: 480 },
+
+  // Stage 2: 歷練 (x: 320..490)
+  { id: 11, x: 320, y: 160 }, { id: 12, x: 320, y: 360 }, { id: 13, x: 320, y: 560 },
+  { id: 14, x: 380, y: 120 }, { id: 15, x: 380, y: 270 }, { id: 16, x: 380, y: 440 }, { id: 17, x: 380, y: 600 },
+  { id: 18, x: 440, y: 180 }, { id: 19, x: 440, y: 360 }, { id: 20, x: 440, y: 530 },
+  { id: 21, x: 495, y: 260 }, { id: 22, x: 495, y: 460 },
+
+  // Stage 3: 慈悲 (x: 555..725)
+  { id: 23, x: 555, y: 150 }, { id: 24, x: 555, y: 360 }, { id: 25, x: 555, y: 570 },
+  { id: 26, x: 615, y: 120 }, { id: 27, x: 615, y: 280 }, { id: 28, x: 615, y: 440 }, { id: 29, x: 615, y: 600 },
+  { id: 30, x: 675, y: 180 }, { id: 31, x: 675, y: 360 }, { id: 32, x: 675, y: 530 },
+  { id: 33, x: 730, y: 260 }, { id: 34, x: 730, y: 460 },
+
+  // Stage 4: 觀照 (x: 790..955)
+  { id: 35, x: 790, y: 150 }, { id: 36, x: 790, y: 360 }, { id: 37, x: 790, y: 570 },
+  { id: 38, x: 850, y: 120 }, { id: 39, x: 850, y: 280 }, { id: 40, x: 850, y: 440 }, { id: 41, x: 850, y: 600 },
+  { id: 42, x: 905, y: 190 }, { id: 43, x: 905, y: 360 }, { id: 44, x: 905, y: 530 },
+  { id: 45, x: 960, y: 265 }, { id: 46, x: 960, y: 455 },
+
+  // Stage 5: 圓滿 (x: 1015..1130)
+  { id: 47, x: 1015, y: 170 }, { id: 48, x: 1015, y: 360 }, { id: 49, x: 1015, y: 550 },
+  { id: 50, x: 1068, y: 255 }, { id: 51, x: 1068, y: 465 },
+  { id: 52, x: 1112, y: 360 },
+  { id: 53, x: 1152, y: 360 }
+];
+
+// Build richly interconnected network edges (each node connects to 2-3 forward nodes)
+const BOARD_EDGES = [
+  // Stage 1
+  [1,2],[1,3],[1,4],
+  [2,5],[2,6],[3,6],[3,7],[4,7],[4,8],
+  [5,9],[6,9],[6,10],[7,9],[7,10],[8,10],
+  // Cross Stage 1 -> 2
+  [9,11],[9,12],[10,12],[10,13],
+  // Stage 2
+  [11,14],[11,15],[12,15],[12,16],[13,16],[13,17],
+  [14,18],[15,18],[15,19],[16,19],[16,20],[17,20],
+  [18,21],[19,21],[19,22],[20,22],
+  // Cross Stage 2 -> 3
+  [21,23],[21,24],[22,24],[22,25],
+  // Stage 3
+  [23,26],[23,27],[24,27],[24,28],[25,28],[25,29],
+  [26,30],[27,30],[27,31],[28,31],[28,32],[29,32],
+  [30,33],[31,33],[31,34],[32,34],
+  // Cross Stage 3 -> 4
+  [33,35],[33,36],[34,36],[34,37],
+  // Stage 4
+  [35,38],[35,39],[36,39],[36,40],[37,40],[37,41],
+  [38,42],[39,42],[39,43],[40,43],[40,44],[41,44],
+  [42,45],[43,45],[43,46],[44,46],
+  // Cross Stage 4 -> 5
+  [45,47],[45,48],[46,48],[46,49],
+  // Stage 5
+  [47,50],[48,50],[48,51],[49,51],
+  [50,52],[51,52],
+  [52,53]
+];
+
+const ADJACENCY = {};
+NODE_POSITIONS.forEach(n => ADJACENCY[n.id] = []);
+BOARD_EDGES.forEach(([u, v]) => ADJACENCY[u].push(v));
+
+// ============================================================================
+// 3. DECK OF 60 「行解卡」 (30 行卡 + 30 解卡)
+// ============================================================================
+const XING_TEMPLATES = [
+  { name: '南行精進', desc: '踏出一步，親近善知識' },
+  { name: '布施利他', desc: '財法無畏，廣結善緣' },
+  { name: '持戒清淨', desc: '守護心念，不染塵勞' },
+  { name: '忍辱柔和', desc: '逢逆不瞋，化礙為力' },
+  { name: '涉獵世間', desc: '百工技藝，處處為師' },
+  { name: '大悲救護', desc: '尋聲赴感，拔苦與樂' }
+];
+
+const JIE_TEMPLATES = [
+  { name: '般若觀照', desc: '照見五蘊，洞徹實相' },
+  { name: '禪定寂靜', desc: '止觀雙運，心水澄明' },
+  { name: '聞法思惟', desc: '深入經藏，智慧如海' },
+  { name: '緣起性空', desc: '破除執著，無我無相' },
+  { name: '法界圓融', desc: '一即一切，理事無礙' },
+  { name: '覺夢清光', desc: '照破無明，朗然大覺' }
+];
+
+function createShuffledDeck() {
+  const deck = [];
+  let uid = 1;
+  for (let i = 0; i < 30; i++) {
+    const t = XING_TEMPLATES[i % XING_TEMPLATES.length];
+    deck.push({ uid: 'c' + (uid++), type: 'xing', name: t.name, desc: t.desc });
+  }
+  for (let i = 0; i < 30; i++) {
+    const t = JIE_TEMPLATES[i % JIE_TEMPLATES.length];
+    deck.push({ uid: 'c' + (uid++), type: 'jie', name: t.name, desc: t.desc });
+  }
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+
+// ============================================================================
+// 4. GAME STATE & MULTIPLAYER ENGINE (PeerJS + Local/AI)
+// ============================================================================
+const PAWN_COLORS = [
+  { name: '赤金童子', hex: '#d84315' },
+  { name: '翡翠童女', hex: '#2e7d32' },
+  { name: '琉璃行者', hex: '#1565c0' },
+  { name: '紫檀居士', hex: '#6a1b9a' },
+  { name: '琥珀沙彌', hex: '#ef6c00' }
+];
+
+let lobbyMode = 'local'; // 'local' | 'online'
+let onlineRole = null;   // 'host' | 'guest' | null
+let peer = null;
+let hostConn = null;     // for guest -> host
+let guestConns = {};     // for host -> guests { peerId: DataConnection }
+let myPeerId = null;
+let onlineLobbyRoster = []; // [{ peerId, name, colorIdx, isAI }]
+
+let gameState = null;
+let selectedHandUids = [];
+let activeModalNodeId = null;
+
+// Initialize Local Slots UI
+function renderLocalSlots() {
+  const count = parseInt(document.getElementById('localPlayerCount').value, 10);
+  const container = document.getElementById('localSlotsContainer');
+  const defaultNames = ['善財童子', '妙慧童女', '精進AI行者', '觀照AI居士', '圓融AI沙彌'];
+  let html = '';
+  for (let i = 0; i < count; i++) {
+    const isAI = i >= 1;
+    html += `
+      <div class="player-slot">
+        <span class="pawn-dot" style="background:${PAWN_COLORS[i].hex};"></span>
+        <input type="text" id="localName_${i}" value="${defaultNames[i]}" maxlength="10" style="flex:1;">
+        <select id="localType_${i}" style="width:130px;">
+          <option value="human" ${!isAI ? 'selected' : ''}>👤 真人玩家</option>
+          <option value="ai" ${isAI ? 'selected' : ''}>🤖 AI 同行者</option>
+        </select>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+renderLocalSlots();
+
+function switchLobbyMode(mode) {
+  lobbyMode = mode;
+  document.getElementById('tabLocal').classList.toggle('active', mode === 'local');
+  document.getElementById('tabOnline').classList.toggle('active', mode === 'online');
+  document.getElementById('localSetupPanel').style.display = mode === 'local' ? 'block' : 'none';
+  document.getElementById('onlineSetupPanel').style.display = mode === 'online' ? 'block' : 'none';
+}
+
+function showToast(msg, duration = 2800) {
+  const el = document.getElementById('toastBanner');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('show'), duration);
+}
+
+// ============================================================================
+// 5. PEERJS ONLINE MULTIPLAYER LOGIC
+// ============================================================================
+function generateShortRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+
+function createOnlineRoom() {
+  if (typeof Peer === 'undefined') {
+    showToast('⚠️ 無法載入連線模組，請檢查網路或使用「本機同樂」模式！', 4000);
+    return;
+  }
+  const myName = (document.getElementById('onlineMyName').value || '善財童子').trim();
+  const shortCode = generateShortRoomCode();
+  const fullPeerId = 'SUDHANA53-' + shortCode;
+
+  document.getElementById('peerStatusBadge').textContent = '⏳ 正在建立法會通道...';
+  document.getElementById('btnCreateRoom').disabled = true;
+
+  peer = new Peer(fullPeerId, {
+    config: {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' }
+      ]
+    }
+  });
+
+  peer.on('open', (id) => {
+    onlineRole = 'host';
+    myPeerId = id;
+    onlineLobbyRoster = [{ peerId: id, name: myName, colorIdx: 0, isAI: false }];
+    document.getElementById('peerStatusBadge').textContent = '🟢 房主連線中（房號：' + shortCode + '）';
+    document.getElementById('hostRoomInfo').style.display = 'block';
+    document.getElementById('hostRoomCode').textContent = shortCode;
+    renderOnlineRoster();
+    showToast('✨ 線上法會已建立！房號：' + shortCode);
+  });
+
+  peer.on('connection', (conn) => {
+    conn.on('open', () => {
+      guestConns[conn.peer] = conn;
+    });
+    conn.on('data', (msg) => {
+      handleHostReceiveMessage(conn.peer, msg);
+    });
+    conn.on('close', () => {
+      delete guestConns[conn.peer];
+      onlineLobbyRoster = onlineLobbyRoster.filter(p => p.peerId !== conn.peer);
+      renderOnlineRoster();
+      broadcastLobbyRoster();
+      showToast('有位同行者暫時離開了連線');
+    });
+  });
+
+  peer.on('error', (err) => {
+    document.getElementById('peerStatusBadge').textContent = '🔴 連線異常：' + err.type;
+    document.getElementById('btnCreateRoom').disabled = false;
+    showToast('連線建立失敗（' + err.type + '），可重試或使用本機模式');
+  });
+}
+
+function addOnlineBot() {
+  if (onlineRole !== 'host') return;
+  if (onlineLobbyRoster.length >= 5) {
+    showToast('法會已滿 5 位同行者！');
+    return;
+  }
+  const idx = onlineLobbyRoster.length;
+  const botNames = ['精進AI童子', '慧眼AI童女', '中道AI行者', '慈悲AI居士'];
+  onlineLobbyRoster.push({
+    peerId: 'AI-' + Date.now() + '-' + idx,
+    name: botNames[(idx - 1) % botNames.length],
+    colorIdx: idx,
+    isAI: true
+  });
+  renderOnlineRoster();
+  broadcastLobbyRoster();
+}
+
+function renderOnlineRoster() {
+  const html = onlineLobbyRoster.map((p, idx) => `
+    <div class="player-slot">
+      <span class="pawn-dot" style="background:${PAWN_COLORS[p.colorIdx % 5].hex};"></span>
+      <strong style="flex:1; font-size:0.88rem;">${escapeHtml(p.name)}</strong>
+      <span style="font-size:0.75rem; color:var(--ink-muted);">${idx === 0 ? '👑 房主' : (p.isAI ? '🤖 AI' : '🌐 連線中')}</span>
+    </div>
+  `).join('');
+  const hostEl = document.getElementById('onlineLobbyMembers');
+  const guestEl = document.getElementById('guestLobbyMembers');
+  if (hostEl) hostEl.innerHTML = html;
+  if (guestEl) guestEl.innerHTML = html;
+
+  const startBtn = document.getElementById('btnStartOnline');
+  if (startBtn) startBtn.disabled = onlineLobbyRoster.length < 2;
+}
+
+function broadcastLobbyRoster() {
+  Object.values(guestConns).forEach(conn => {
+    if (conn.open) conn.send({ type: 'LOBBY_ROSTER', roster: onlineLobbyRoster });
+  });
+}
+
+function copyRoomInvite() {
+  const code = document.getElementById('hostRoomCode').textContent;
+  const shareUrl = window.location.href.split('?')[0] + '?room=' + code;
+  const text = `🪷 邀請你一起連線共修桌遊《善財童子五十三參：求法行旅》！\n房間代碼：【${code}】\n開啟遊戲後切換至「線上連線法會」輸入房號即可加入！\n連結：${shareUrl}`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('📋 已複製邀請訊息與房號！'));
+  } else {
+    showToast('房間代碼：' + code);
+  }
+}
+
+function joinOnlineRoom() {
+  if (typeof Peer === 'undefined') {
+    showToast('⚠️ 無法載入連線模組，請使用本機同樂模式！');
+    return;
+  }
+  const code = (document.getElementById('joinRoomInput').value || '').trim().toUpperCase();
+  if (code.length < 4) {
+    showToast('請輸入 4 碼房間代碼！');
+    return;
+  }
+  const myName = (document.getElementById('onlineMyName').value || '求法童子').trim();
+  document.getElementById('peerStatusBadge').textContent = '⏳ 正在連線至房號 ' + code + '...';
+  document.getElementById('btnJoinRoom').disabled = true;
+
+  peer = new Peer({
+    config: {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' }
+      ]
+    }
+  });
+
+  peer.on('open', (id) => {
+    myPeerId = id;
+    hostConn = peer.connect('SUDHANA53-' + code, { reliable: true });
+    hostConn.on('open', () => {
+      onlineRole = 'guest';
+      document.getElementById('peerStatusBadge').textContent = '🟢 已連線至法會（' + code + '）';
+      document.getElementById('guestWaitingInfo').style.display = 'block';
+      hostConn.send({ type: 'JOIN_REQUEST', name: myName });
+    });
+    hostConn.on('data', (msg) => {
+      handleGuestReceiveMessage(msg);
+    });
+    hostConn.on('close', () => {
+      showToast('與房主的連線已中斷');
+      document.getElementById('peerStatusBadge').textContent = '🔴 連線已中斷';
+    });
+  });
+
+  peer.on('error', (err) => {
+    document.getElementById('peerStatusBadge').textContent = '🔴 找不到房間或連線失敗';
+    document.getElementById('btnJoinRoom').disabled = false;
+    showToast('無法連線至房號 ' + code + '，請確認房號是否正確');
+  });
+}
+
+function handleHostReceiveMessage(senderPeerId, msg) {
+  if (msg.type === 'JOIN_REQUEST') {
+    if (gameState) return; // Game already started
+    if (onlineLobbyRoster.length >= 5) return;
+    const idx = onlineLobbyRoster.length;
+    onlineLobbyRoster.push({
+      peerId: senderPeerId,
+      name: (msg.name || '求法者').slice(0, 10),
+      colorIdx: idx,
+      isAI: false
+    });
+    renderOnlineRoster();
+    broadcastLobbyRoster();
+    showToast(`🙏 ${msg.name} 加入了法會！`);
+  } else if (msg.type === 'REMOTE_ACTION') {
+    // Execute guest action on host's authoritative state
+    executePlayerAction(msg.action, senderPeerId);
+  } else if (msg.type === 'REACTION') {
+    appendLog(`💬 <strong>${escapeHtml(msg.senderName)}</strong>：${escapeHtml(msg.text)}`);
+    broadcastState();
+  }
+}
+
+function handleGuestReceiveMessage(msg) {
+  if (msg.type === 'LOBBY_ROSTER') {
+    onlineLobbyRoster = msg.roster;
+    renderOnlineRoster();
+  } else if (msg.type === 'STATE_SYNC') {
+    const prevMoved = gameState ? gameState.hasMovedThisTurn : false;
+    gameState = msg.state;
+    enterGameView();
+    renderAllGameUI();
+    if (gameState.phase === 'gameover') {
+      showVictoryModal();
+    } else if (isMyTurn() && gameState.hasMovedThisTurn && !prevMoved) {
+      const cur = gameState.players[gameState.currentIdx];
+      openAdvisorModal(cur.nodeId, true);
+    }
+  }
+}
+
+function broadcastState() {
+  if (onlineRole !== 'host') return;
+  Object.values(guestConns).forEach(conn => {
+    if (conn.open) conn.send({ type: 'STATE_SYNC', state: gameState });
+  });
+}
+
+// Auto-fill room code from URL query if present
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const roomParam = params.get('room');
+  if (roomParam) {
+    switchLobbyMode('online');
+    document.getElementById('joinRoomInput').value = roomParam.toUpperCase();
+    showToast('偵測到邀請房號：' + roomParam.toUpperCase() + '，輸入法號即可加入！', 3500);
+  }
+});
+
+// ============================================================================
+// 6. GAME INITIALIZATION & TURN ENGINE
+// ============================================================================
+function startLocalGame() {
+  const count = parseInt(document.getElementById('localPlayerCount').value, 10);
+  const pace = document.getElementById('gamePaceSelect').value;
+  const playersConfig = [];
+  for (let i = 0; i < count; i++) {
+    const name = (document.getElementById(`localName_${i}`).value || `童子${i+1}`).trim();
+    const isAI = document.getElementById(`localType_${i}`).value === 'ai';
+    playersConfig.push({ id: 'local-' + i, name, colorIdx: i, isAI });
+  }
+  onlineRole = null;
+  initGameState(playersConfig, pace, '本機法會');
+  enterGameView();
+  renderAllGameUI();
+  maybeTriggerAITurn();
+}
+
+function hostStartOnlineGame() {
+  if (onlineRole !== 'host' || onlineLobbyRoster.length < 2) return;
+  const playersConfig = onlineLobbyRoster.map((p, idx) => ({
+    id: p.peerId,
+    name: p.name,
+    colorIdx: idx,
+    isAI: p.isAI
+  }));
+  const roomCode = document.getElementById('hostRoomCode').textContent;
+  initGameState(playersConfig, 'standard', '線上房號：' + roomCode);
+  enterGameView();
+  renderAllGameUI();
+  broadcastState();
+  maybeTriggerAITurn();
+}
+
+function initGameState(playersConfig, pace, roomLabel) {
+  const deck = createShuffledDeck();
+  const initialHandSize = pace === 'fast' ? 6 : 5;
+
+  const players = playersConfig.map((cfg) => {
+    const hand = [];
+    // Ensure balanced starting hand (2 xing, 2 jie + random)
+    for (let k = 0; k < initialHandSize; k++) {
+      hand.push(drawFromDeck(deck));
+    }
+    return {
+      id: cfg.id,
+      name: cfg.name,
+      color: PAWN_COLORS[cfg.colorIdx % PAWN_COLORS.length].hex,
+      isAI: cfg.isAI,
+      nodeId: 1,
+      visitedNodes: [], // array of node IDs whose trial was completed
+      visitedCats: { monk: 0, world: 0, ascetic: 0, youth: 0 },
+      balance: 0,       // -5 (pure xing) to +5 (pure jie), 0 = center
+      wisdomPts: 0,
+      freeMoveDiscount: 0,
+      hand: hand
+    };
+  });
+
+  gameState = {
+    roomLabel,
+    pace,
+    round: 1,
+    currentIdx: 0,
+    hasMovedThisTurn: false,
+    phase: 'playing', // 'playing' | 'final_round' | 'gameover'
+    finalTriggerPlayerIdx: null,
+    deck,
+    discard: [],
+    players,
+    logs: [
+      '🪷 <strong>法會啟程！</strong>諸位求法童子齊聚第一參「文殊師利菩薩」座前，發菩提心南詢求法！'
+    ]
+  };
+  selectedHandUids = [];
+}
+
+function drawFromDeck(deck, discard = []) {
+  if (deck.length === 0) {
+    if (discard.length > 0) {
+      while (discard.length > 0) deck.push(discard.pop());
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+    } else {
+      // Replenish fresh cards if both empty
+      const fresh = createShuffledDeck();
+      fresh.forEach(c => deck.push(c));
+    }
+  }
+  return deck.pop();
+}
+
+function enterGameView() {
+  document.getElementById('lobbyView').style.display = 'none';
+  document.getElementById('gameWorkspace').classList.add('active');
+  document.getElementById('btnBackLobby').style.display = 'inline-flex';
+  document.getElementById('roomTagInGame').textContent = gameState.roomLabel;
+}
+
+function confirmReturnLobby() {
+  if (confirm('確定要離開目前進行中的求法行旅並返回大廳嗎？')) {
+    returnToLobby();
+  }
+}
+
+function returnToLobby() {
+  closeModal('victoryModal');
+  document.getElementById('gameWorkspace').classList.remove('active');
+  document.getElementById('lobbyView').style.display = 'block';
+  document.getElementById('btnBackLobby').style.display = 'none';
+  gameState = null;
+}
+
+function isMyTurn() {
+  if (!gameState || gameState.phase === 'gameover') return false;
+  const cur = gameState.players[gameState.currentIdx];
+  if (cur.isAI) return false;
+  if (!onlineRole) return true; // Local human turn
+  return cur.id === myPeerId;
+}
+
+function getSelectedCardCounts() {
+  const cur = gameState.players[gameState.currentIdx];
+  let xing = 0, jie = 0;
+  selectedHandUids.forEach(uid => {
+    const card = cur.hand.find(c => c.uid === uid);
+    if (card) {
+      if (card.type === 'xing') xing++;
+      else jie++;
+    }
+  });
+  return { xing, jie, total: xing + jie };
+}
+
+// ============================================================================
+// 7. REACHABILITY & MOVEMENT RULES (網狀路徑與行解天平限制)
+// ============================================================================
+function getReachableNodes(player, maxSteps) {
+  // Returns map of { targetNodeId: { steps: 1|2, blockedReason: string|null } }
+  const currentAdv = ADVISORS_53[player.nodeId - 1];
+  const results = {};
+
+  function explore(fromId, stepCount) {
+    if (stepCount > maxSteps) return;
+    const neighbors = ADJACENCY[fromId] || [];
+    neighbors.forEach(nextId => {
+      const nextAdv = ADVISORS_53[nextId - 1];
+      let blockedReason = null;
+      // Check Stage crossing restriction: if |balance| >= 3, cannot enter a higher stage!
+      if (nextAdv.stage > currentAdv.stage && Math.abs(player.balance) >= 3) {
+        blockedReason = `天平失衡（|${player.balance}| ≥ 3），無法跨入「${STAGE_META[nextAdv.stage].name}」，請先調息平衡！`;
+      }
+      if (!results[nextId] || results[nextId].steps > stepCount) {
+        results[nextId] = { steps: stepCount, blockedReason };
+      }
+      if (!blockedReason && stepCount < maxSteps) {
+        explore(nextId, stepCount + 1);
+      }
+    });
+  }
+
+  explore(player.nodeId, 1);
+  return results;
+}
+
+function promptMapMove() {
+  if (!isMyTurn()) return;
+  if (gameState.hasMovedThisTurn) {
+    showToast('🪷 本回合已抵達善知識座前，請完成參學考驗或禮拜結束回合！');
+    openCurrentNodeTrial();
+    return;
+  }
+  const cur = gameState.players[gameState.currentIdx];
+  const sel = getSelectedCardCounts();
+  const effectiveXing = sel.xing + (cur.freeMoveDiscount || 0);
+
+  if (sel.jie > 0) {
+    showToast('⚠️ 移動前行僅能使用「行」卡（紅色），請取消選取「解」卡！');
+    return;
+  }
+  if (effectiveXing < 1) {
+    showToast('🚶 請先點選 1 張「行」卡（前進 1 步）或 2 張「行」卡（跨越 2 步），再點選地圖發光節點！');
+    return;
+  }
+  const steps = Math.min(2, effectiveXing);
+  showToast(`✨ 已準備 ${steps} 步「行」力，請點擊地圖上閃爍的目標節點！`);
+  document.getElementById('boardSvg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  scrollToCurrentPlayer();
+}
+
+function handleNodeClick(nodeId) {
+  if (!gameState) return;
+  const cur = gameState.players[gameState.currentIdx];
+
+  // If clicking current node, open trial modal to inspect or challenge
+  if (nodeId === cur.nodeId) {
+    openAdvisorModal(nodeId, isMyTurn());
+    return;
+  }
+
+  // If it's my turn and hasn't moved yet, check if nodeId is reachable
+  if (isMyTurn() && !gameState.hasMovedThisTurn) {
+    const sel = getSelectedCardCounts();
+    const effectiveXing = sel.xing + (cur.freeMoveDiscount || 0);
+    if (sel.jie === 0 && effectiveXing >= 1) {
+      const maxSteps = Math.min(2, effectiveXing);
+      const reachable = getReachableNodes(cur, maxSteps);
+      const info = reachable[nodeId];
+      if (info) {
+        if (info.blockedReason) {
+          showToast('⚠️ ' + info.blockedReason, 3600);
+          return;
+        }
+        // Determine exact 'xing' cards needed
+        const cardsNeeded = Math.max(0, info.steps - (cur.freeMoveDiscount || 0));
+        const chosenUids = selectedHandUids.slice(0, cardsNeeded);
+        dispatchAction({
+          type: 'MOVE_TO_NODE',
+          targetNodeId: nodeId,
+          cardUids: chosenUids
+        });
+        return;
+      }
+    }
+  }
+
+  // Otherwise just preview the advisor info
+  openAdvisorModal(nodeId, false);
+}
+
+function doMeditateAction() {
+  if (!isMyTurn()) return;
+  dispatchAction({ type: 'MEDITATE' });
+}
+
+function openCurrentNodeTrial() {
+  if (!gameState) return;
+  const cur = gameState.players[gameState.currentIdx];
+  openAdvisorModal(cur.nodeId, isMyTurn());
+}
+
+// ============================================================================
+// 8. ACTION DISPATCHER (Local or Remote to Host)
+// ============================================================================
+function dispatchAction(action) {
+  if (onlineRole === 'guest') {
+    if (hostConn && hostConn.open) {
+      hostConn.send({ type: 'REMOTE_ACTION', action });
+    }
+  } else {
+    executePlayerAction(action, myPeerId);
+  }
+}
+
+function executePlayerAction(action, actorId) {
+  if (!gameState || gameState.phase === 'gameover') return;
+  const cur = gameState.players[gameState.currentIdx];
+
+  // Verify authority in online mode
+  if (onlineRole === 'host' && !cur.isAI && actorId !== cur.id) return;
+
+  if (action.type === 'MEDITATE') {
+    // Draw 2 cards & shift balance 1 step toward 0
+    for (let i = 0; i < 2; i++) {
+      if (cur.hand.length < 7) {
+        cur.hand.push(drawFromDeck(gameState.deck, gameState.discard));
+      }
+    }
+    let balNote = '天平維持中道';
+    if (cur.balance > 0) {
+      cur.balance -= 1;
+      balNote = `天平由 +${cur.balance + 1} 校正為 ${formatBalance(cur.balance)}`;
+    } else if (cur.balance < 0) {
+      cur.balance += 1;
+      balNote = `天平由 ${cur.balance - 1} 校正為 ${formatBalance(cur.balance)}`;
+    }
+    appendLog(`🧘 <strong>${escapeHtml(cur.name)}</strong> 靜心調息，補充 2 張行解卡，${balNote}。`);
+    selectedHandUids = [];
+    advanceTurn();
+    return;
+  }
+
+  if (action.type === 'MOVE_TO_NODE') {
+    const targetId = action.targetNodeId;
+    const usedUids = action.cardUids || [];
+    // Discard used xing cards & shift balance left (-1 per xing card)
+    usedUids.forEach(uid => {
+      const idx = cur.hand.findIndex(c => c.uid === uid);
+      if (idx !== -1) {
+        const [card] = cur.hand.splice(idx, 1);
+        gameState.discard.push(card);
+        cur.balance = Math.max(-5, cur.balance - 1);
+      }
+    });
+    if (cur.freeMoveDiscount > 0) cur.freeMoveDiscount = 0;
+
+    cur.nodeId = targetId;
+    gameState.hasMovedThisTurn = true;
+    const adv = ADVISORS_53[targetId - 1];
+    selectedHandUids = [];
+    appendLog(`🚶 <strong>${escapeHtml(cur.name)}</strong> 消耗 ${usedUids.length} 張「行」卡，抵達第 ${targetId} 參「<strong>${adv.name}</strong>」（天平：${formatBalance(cur.balance)}）。`);
+
+    // Sync first so everyone sees pawn movement
+    renderAllGameUI();
+    broadcastState();
+
+    // If human local/host player, automatically open the Advisor Encounter modal!
+    if (!cur.isAI) {
+      if (!onlineRole || cur.id === myPeerId) {
+        openAdvisorModal(targetId, true);
+      }
+    }
+    return;
+  }
+
+  if (action.type === 'COMPLETE_TRIAL') {
+    const nodeId = action.nodeId;
+    const adv = ADVISORS_53[nodeId - 1];
+    const usedUids = action.cardUids || [];
+    const mode = action.mode; // 'normal' | 'transform'
+
+    // Discard paid cards and update balance
+    usedUids.forEach(uid => {
+      const idx = cur.hand.findIndex(c => c.uid === uid);
+      if (idx !== -1) {
+        const [card] = cur.hand.splice(idx, 1);
+        gameState.discard.push(card);
+        if (mode === 'normal') {
+          if (card.type === 'xing') cur.balance = Math.max(-5, cur.balance - 1);
+          else cur.balance = Math.min(5, cur.balance + 1);
+        }
+      }
+    });
+
+    if (mode === 'transform') {
+      // 圓融不二・轉化煩惱: pull balance 2 steps toward 0 and gain +3 wisdom marks!
+      for (let s = 0; s < 2; s++) {
+        if (cur.balance > 0) cur.balance--;
+        else if (cur.balance < 0) cur.balance++;
+      }
+      cur.wisdomPts += 3;
+      if (!cur.visitedNodes.includes(nodeId)) cur.visitedNodes.push(nodeId);
+      cur.visitedCats[adv.cat] = (cur.visitedCats[adv.cat] || 0) + 1;
+      appendLog(`🔥 <strong>${escapeHtml(cur.name)}</strong> 於「${adv.name}」處施展<strong>圓融不二・轉化煩惱</strong>，棄 2 牌將執著化為 +3 菩提印記，天平校正為 ${formatBalance(cur.balance)}！`);
+    } else {
+      // Normal trial completion
+      let gainedPts = adv.pts;
+      if (!cur.visitedNodes.includes(nodeId)) cur.visitedNodes.push(nodeId);
+      cur.visitedCats[adv.cat] = (cur.visitedCats[adv.cat] || 0) + 1;
+
+      // Apply special advisor blessings
+      let extraMsg = '';
+      if ([3, 8, 13, 16, 30, 34, 43].includes(nodeId)) {
+        gainedPts += 1;
+        extraMsg = '（法喜加持額外 +1 印記）';
+      } else if ([25, 28, 38, 48].includes(nodeId)) {
+        gainedPts += 2;
+        extraMsg = '（甚深法門額外 +2 印記）';
+      } else if (nodeId === 52) {
+        gainedPts += 3;
+        extraMsg = '（彌勒樓閣開門額外 +3 印記）';
+      } else if (nodeId === 53) {
+        gainedPts += 5;
+        extraMsg = '（普賢願海圓滿額外 +5 印記）';
+      }
+
+      if ([2, 6, 11, 15, 22, 24, 31, 33, 37, 40, 46, 49].includes(nodeId)) {
+        if (cur.balance > 0) cur.balance--;
+        else if (cur.balance < 0) cur.balance++;
+        extraMsg += '（天平校正 1 格）';
+      } else if ([17, 28, 42, 51].includes(nodeId)) {
+        cur.balance = 0;
+        extraMsg += '（天平歸零圓融！）';
+      }
+
+      if ([1, 5, 7, 12, 19, 27, 32, 36, 44, 47].includes(nodeId)) {
+        cur.hand.push(drawFromDeck(gameState.deck, gameState.discard));
+        extraMsg += '（額外抽 1 牌）';
+      } else if ([14, 23, 29, 41, 51].includes(nodeId)) {
+        cur.hand.push(drawFromDeck(gameState.deck, gameState.discard));
+        cur.hand.push(drawFromDeck(gameState.deck, gameState.discard));
+        extraMsg += '（額外抽 2 牌）';
+      } else if (nodeId === 4) {
+        cur.freeMoveDiscount = 1;
+        extraMsg += '（下次移動少耗 1 行）';
+      } else if (nodeId === 45) {
+        // Fill lowest category in journal
+        const minCat = Object.keys(cur.visitedCats).reduce((a, b) => cur.visitedCats[a] <= cur.visitedCats[b] ? a : b);
+        cur.visitedCats[minCat]++;
+        extraMsg += `（般若字輪補齊「${CATEGORY_META[minCat].label}」手札）`;
+      }
+
+      cur.wisdomPts += gainedPts;
+      appendLog(`🪷 <strong>${escapeHtml(cur.name)}</strong> 參學「<strong>${adv.name}</strong>」圓滿，獲得 <strong>+${gainedPts}</strong> 菩提印記${extraMsg}！`);
+    }
+
+    // Refill hand up to 5 cards at end of turn
+    while (cur.hand.length < 5) {
+      cur.hand.push(drawFromDeck(gameState.deck, gameState.discard));
+    }
+
+    selectedHandUids = [];
+    closeModal('trialModal');
+
+    // Check if Node 53 (普賢願海) reached!
+    if (nodeId === 53 && gameState.phase === 'playing') {
+      gameState.phase = 'final_round';
+      gameState.finalTriggerPlayerIdx = gameState.currentIdx;
+      appendLog(`🔔 <strong>${escapeHtml(cur.name)} 抵達終點「彌勒樓閣與普賢願海」！</strong>本輪其餘同行者完成最後一參後即進行圓滿功德結算！`);
+    }
+
+    advanceTurn();
+    return;
+  }
+
+  if (action.type === 'SKIP_TRIAL') {
+    while (cur.hand.length < 5) {
+      cur.hand.push(drawFromDeck(gameState.deck, gameState.discard));
+    }
+    selectedHandUids = [];
+    closeModal('trialModal');
+    appendLog(`🙏 <strong>${escapeHtml(cur.name)}</strong> ${escapeHtml(action.reason || '禮拜問訊後沉澱思惟。')}`);
+    advanceTurn();
+  }
+}
+
+function advanceTurn() {
+  const nextIdx = (gameState.currentIdx + 1) % gameState.players.length;
+  if (nextIdx === 0) gameState.round++;
+
+  // Check if final round completed
+  if (gameState.phase === 'final_round' && nextIdx === gameState.finalTriggerPlayerIdx) {
+    gameState.phase = 'gameover';
+    appendLog('🌸 <strong>五十三參圓滿落幕！</strong>全體求法童子共享法喜，結算菩提功德分！');
+    renderAllGameUI();
+    broadcastState();
+    showVictoryModal();
+    return;
+  }
+
+  gameState.currentIdx = nextIdx;
+  gameState.hasMovedThisTurn = false;
+  selectedHandUids = [];
+  renderAllGameUI();
+  broadcastState();
+  maybeTriggerAITurn();
+}
+
+// ============================================================================
+// 9. SMART AI BOT LOGIC (AI 陪練童子)
+// ============================================================================
+function maybeTriggerAITurn() {
+  if (!gameState || gameState.phase === 'gameover') return;
+  if (onlineRole === 'guest') return; // Only host runs AI
+  const cur = gameState.players[gameState.currentIdx];
+  if (!cur.isAI) return;
+
+  setTimeout(() => {
+    if (!gameState || gameState.phase === 'gameover') return;
+    const bot = gameState.players[gameState.currentIdx];
+    if (!bot.isAI) return;
+
+    const xingCards = bot.hand.filter(c => c.type === 'xing');
+    const jieCards = bot.hand.filter(c => c.type === 'jie');
+
+    // If severely imbalanced or low on xing cards, meditate to rebalance & draw
+    if (Math.abs(bot.balance) >= 3 || xingCards.length === 0) {
+      executePlayerAction({ type: 'MEDITATE' }, bot.id);
+      return;
+    }
+
+    // Find reachable nodes
+    const maxSteps = Math.min(2, xingCards.length);
+    const reachable = getReachableNodes(bot, maxSteps);
+    const validTargets = Object.keys(reachable)
+      .map(Number)
+      .filter(nid => !reachable[nid].blockedReason);
+
+    if (validTargets.length === 0) {
+      executePlayerAction({ type: 'MEDITATE' }, bot.id);
+      return;
+    }
+
+    // Score each reachable target based on affordability & missing journal categories
+    let bestTarget = validTargets[0];
+    let bestScore = -999;
+
+    validTargets.forEach(nid => {
+      const adv = ADVISORS_53[nid - 1];
+      const steps = reachable[nid].steps;
+      const remXing = xingCards.length - steps;
+      const remJie = jieCards.length;
+      const canPay = remXing >= adv.xing && remJie >= adv.jie;
+      const catRestricted = adv.cat === 'monk' && Math.abs(bot.balance - steps) >= 3;
+
+      let score = adv.pts + steps * 2;
+      if (canPay && !catRestricted) score += 15;
+      if (bot.visitedCats[adv.cat] === 0) score += 6; // prioritize set collection
+      if (nid === 53) score += 20;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestTarget = nid;
+      }
+    });
+
+    const moveSteps = reachable[bestTarget].steps;
+    const moveCardUids = xingCards.slice(0, moveSteps).map(c => c.uid);
+
+    // Move bot
+    executePlayerAction({
+      type: 'MOVE_TO_NODE',
+      targetNodeId: bestTarget,
+      cardUids: moveCardUids
+    }, bot.id);
+
+    // Resolve trial after short visual pause
+    setTimeout(() => {
+      if (!gameState || gameState.phase === 'gameover') return;
+      const b = gameState.players[gameState.currentIdx];
+      if (!b.isAI) return;
+      const adv = ADVISORS_53[b.nodeId - 1];
+      const bXing = b.hand.filter(c => c.type === 'xing');
+      const bJie = b.hand.filter(c => c.type === 'jie');
+      const monkBlocked = adv.cat === 'monk' && Math.abs(b.balance) >= 3;
+
+      if (!monkBlocked && bXing.length >= adv.xing && bJie.length >= adv.jie) {
+        const payUids = [
+          ...bXing.slice(0, adv.xing).map(c => c.uid),
+          ...bJie.slice(0, adv.jie).map(c => c.uid)
+        ];
+        executePlayerAction({
+          type: 'COMPLETE_TRIAL',
+          nodeId: adv.id,
+          cardUids: payUids,
+          mode: 'normal'
+        }, b.id);
+      } else if ((adv.cat === 'ascetic' || Math.abs(b.balance) >= 3) && b.hand.length >= 2) {
+        executePlayerAction({
+          type: 'COMPLETE_TRIAL',
+          nodeId: adv.id,
+          cardUids: b.hand.slice(0, 2).map(c => c.uid),
+          mode: 'transform'
+        }, b.id);
+      } else {
+        executePlayerAction({
+          type: 'SKIP_TRIAL',
+          reason: '禮拜善知識後暫作思惟沉澱。'
+        }, b.id);
+      }
+    }, 650);
+  }, 750);
+}
+
+// ============================================================================
+// 10. ADVISOR ENCOUNTER MODAL & CARD SELECTION
+// ============================================================================
+function openAdvisorModal(nodeId, interactive) {
+  activeModalNodeId = nodeId;
+  const adv = ADVISORS_53[nodeId - 1];
+  const catInfo = CATEGORY_META[adv.cat];
+  const cur = gameState.players[gameState.currentIdx];
+
+  document.getElementById('modalAdvisorCat').textContent = catInfo.label;
+  document.getElementById('modalAdvisorCat').style.background = catInfo.color;
+  document.getElementById('modalAdvisorTitle').textContent = `第 ${adv.id} 參・${adv.name}`;
+  document.getElementById('modalAdvisorStage').textContent = `${STAGE_META[adv.stage].name} ・ 節點 #${adv.id}`;
+  document.getElementById('modalAdvisorQuote').textContent = adv.quote;
+
+  document.getElementById('modalReqPills').innerHTML = `
+    <span class="req-pill req-xing">需「行」卡：${adv.xing} 張</span>
+    <span class="req-pill req-jie">需「解」卡：${adv.jie} 張</span>
+    <span class="req-pill req-reward">🪷 菩提印記：+${adv.pts} 分</span>
+  `;
+  document.getElementById('modalSpecialNote').textContent = '✨ 法門特色：' + adv.special;
+
+  const selectorArea = document.getElementById('modalHandSelectorArea');
+  const btnComplete = document.getElementById('btnCompleteTrial');
+  const btnTransform = document.getElementById('btnTransformAffliction');
+  const btnSkip = document.getElementById('btnSkipTrial');
+
+  if (!interactive || nodeId !== cur.nodeId) {
+    selectorArea.style.display = 'none';
+    btnComplete.style.display = 'none';
+    btnTransform.style.display = 'none';
+    btnSkip.style.display = 'none';
+  } else {
+    selectorArea.style.display = 'block';
+    btnComplete.style.display = 'inline-flex';
+    btnSkip.style.display = 'inline-flex';
+    // Show "圓融不二・轉化煩惱" if visiting ascetic category OR player is currently imbalanced (|balance| >= 3)
+    const canTransform = (adv.cat === 'ascetic' || Math.abs(cur.balance) >= 3);
+    btnTransform.style.display = canTransform ? 'inline-flex' : 'none';
+    renderModalHandCards();
+  }
+
+  openModal('trialModal');
+}
+
+function renderModalHandCards() {
+  const cur = gameState.players[gameState.currentIdx];
+  const grid = document.getElementById('modalHandGrid');
+  grid.innerHTML = cur.hand.map(card => {
+    const isSel = selectedHandUids.includes(card.uid);
+    return `
+      <div class="game-card type-${card.type} ${isSel ? 'selected' : ''}" onclick="toggleCardSelect('${card.uid}')">
+        <span class="card-tag">${card.type === 'xing' ? '行・實踐' : '解・智慧'}</span>
+        <span class="card-name">${card.name}</span>
+        <span class="card-desc">${card.desc}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function submitAdvisorTrial(mode) {
+  if (!isMyTurn() || !activeModalNodeId) return;
+  const cur = gameState.players[gameState.currentIdx];
+  const adv = ADVISORS_53[activeModalNodeId - 1];
+  const sel = getSelectedCardCounts();
+
+  if (mode === 'transform') {
+    if (sel.total !== 2) {
+      showToast('🔥 「圓融不二・轉化煩惱」請恰好選取任意 2 張手牌！');
+      return;
+    }
+    dispatchAction({
+      type: 'COMPLETE_TRIAL',
+      nodeId: adv.id,
+      cardUids: [...selectedHandUids],
+      mode: 'transform'
+    });
+    return;
+  }
+
+  // Check Monastic/Bodhisattva balance restriction
+  if (adv.cat === 'monk' && Math.abs(cur.balance) >= 3) {
+    showToast(`⚠️ 天平失衡（|${cur.balance}| ≥ 3），無法親近「出家與菩薩」類善知識！請先轉化煩惱或調息平衡。`, 3600);
+    return;
+  }
+
+  if (sel.xing !== adv.xing || sel.jie !== adv.jie) {
+    showToast(`⚠️ 請恰好選取 ${adv.xing} 張「行」卡與 ${adv.jie} 張「解」卡（目前已選 ${sel.xing} 行 / ${sel.jie} 解）！`, 3400);
+    return;
+  }
+
+  dispatchAction({
+    type: 'COMPLETE_TRIAL',
+    nodeId: adv.id,
+    cardUids: [...selectedHandUids],
+    mode: 'normal'
+  });
+}
+
+function finishTurnAfterAction(reason) {
+  if (!isMyTurn()) return;
+  dispatchAction({ type: 'SKIP_TRIAL', reason });
+}
+
+// ============================================================================
+// 11. UI RENDERING (SVG Board, Balance Scale, Hand, Players, Scoreboard)
+// ============================================================================
+function renderAllGameUI() {
+  if (!gameState) return;
+  renderPlayersStrip();
+  renderBalanceScale();
+  renderHandArea();
+  renderBoardSVG();
+  renderLogs();
+}
+
+function formatBalance(b) {
+  if (b === 0) return '0（中道）';
+  return b > 0 ? `+${b}（偏解）` : `${b}（偏行）`;
+}
+
+function getBalanceBonus(b) {
+  const abs = Math.abs(b);
+  if (abs === 0) return 12;
+  if (abs === 1) return 8;
+  if (abs === 2) return 4;
+  return 0;
+}
+
+function getSetCollectionBonus(visitedCats) {
+  const sets = Math.min(
+    visitedCats.monk || 0,
+    visitedCats.world || 0,
+    visitedCats.ascetic || 0,
+    visitedCats.youth || 0
+  );
+  return { sets, bonus: sets * 10 };
+}
+
+function computeTotalScore(p) {
+  const balBonus = getBalanceBonus(p.balance);
+  const { sets, bonus: setBonus } = getSetCollectionBonus(p.visitedCats);
+  return {
+    wisdom: p.wisdomPts,
+    balBonus,
+    sets,
+    setBonus,
+    total: p.wisdomPts + balBonus + setBonus
+  };
+}
+
+function renderPlayersStrip() {
+  const strip = document.getElementById('playersStrip');
+  document.getElementById('turnIndicatorBadge').textContent =
+    `第 ${gameState.round} 輪 ・ ${gameState.phase === 'final_round' ? '🔔 終局最後一輪' : '求法進行中'}`;
+
+  strip.innerHTML = gameState.players.map((p, idx) => {
+    const isCur = idx === gameState.currentIdx;
+    const score = computeTotalScore(p);
+    const adv = ADVISORS_53[p.nodeId - 1];
+    return `
+      <div class="player-mini ${isCur ? 'current-turn' : ''}">
+        <div class="player-mini-top">
+          <span class="pawn-dot" style="width:14px; height:14px; background:${p.color};"></span>
+          <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(p.name)}</span>
+          ${isCur ? '<span style="font-size:0.7rem; color:#b57f1d;">▶行動</span>' : ''}
+        </div>
+        <div class="player-mini-stats">
+          <span>📍#${p.nodeId} (${STAGE_META[adv.stage].name.slice(4)})</span>
+          <span>🪷<strong>${score.total}</strong>分</span>
+        </div>
+        <div class="player-mini-stats" style="margin-top:2px;">
+          <span>⚖️天平: ${p.balance > 0 ? '+'+p.balance : p.balance}</span>
+          <span>🃏手牌: ${p.hand.length}</span>
+        </div>
+        <div class="cat-badges" title="參訪手札四類善知識：紫=菩薩 / 藍=世間 / 紅=苦行 / 青=童子天神">
+          <div class="cat-pip ${(p.visitedCats.monk||0)>0 ? 'earned-monk' : ''}"></div>
+          <div class="cat-pip ${(p.visitedCats.world||0)>0 ? 'earned-world' : ''}"></div>
+          <div class="cat-pip ${(p.visitedCats.ascetic||0)>0 ? 'earned-ascetic' : ''}"></div>
+          <div class="cat-pip ${(p.visitedCats.youth||0)>0 ? 'earned-youth' : ''}"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderBalanceScale() {
+  // Show active player (or my own player in online mode)
+  const viewPlayer = getViewPlayer();
+  const bal = viewPlayer.balance;
+  const bonus = getBalanceBonus(bal);
+  document.getElementById('balanceScoreTag').textContent = `目前平衡獎勵：+${bonus} 功德分`;
+
+  const track = document.getElementById('scaleTrack');
+  let html = '';
+  for (let v = -5; v <= 5; v++) {
+    const isDanger = Math.abs(v) >= 3;
+    const isCenter = v === 0;
+    const isActive = v === bal;
+    const label = v === 0 ? '中' : (v > 0 ? '+' + v : v);
+    html += `<div class="scale-step ${isDanger ? 'danger' : ''} ${isCenter ? 'center' : ''} ${isActive ? 'active-marker' : ''}">${label}</div>`;
+  }
+  track.innerHTML = html;
+
+  const statusEl = document.getElementById('scaleStatusText');
+  if (Math.abs(bal) >= 3) {
+    statusEl.className = 'scale-status-text warn';
+    statusEl.textContent = `⚠️ ${viewPlayer.name} 目前天平失衡（${formatBalance(bal)}）！無法晉升下一求法階段或參學大菩薩，請先調息或轉化煩惱！`;
+  } else {
+    statusEl.className = 'scale-status-text';
+    statusEl.textContent = `${viewPlayer.name} 目前天平穩健（${formatBalance(bal)}），可自由晉升階段與親近一切善知識。`;
+  }
+}
+
+function getViewPlayer() {
+  if (onlineRole) {
+    const me = gameState.players.find(p => p.id === myPeerId);
+    if (me) return me;
+  }
+  return gameState.players[gameState.currentIdx];
+}
+
+function renderHandArea() {
+  const cur = gameState.players[gameState.currentIdx];
+  const viewPlayer = getViewPlayer();
+  const myTurn = isMyTurn();
+
+  document.getElementById('handOwnerTitle').textContent =
+    myTurn ? `🃏 您的行解手牌（輪到 ${cur.name} 行動）` : `🃏 ${viewPlayer.name} 的行解手牌（目前輪到 ${cur.name}）`;
+
+  const sel = getSelectedCardCounts();
+  document.getElementById('selectedCardsInfo').textContent = `已選：${sel.xing} 行 / ${sel.jie} 解`;
+
+  const promptEl = document.getElementById('turnPromptBox');
+  if (myTurn) {
+    if (sel.xing >= 1 && sel.jie === 0) {
+      const steps = Math.min(2, sel.xing + (cur.freeMoveDiscount || 0));
+      promptEl.innerHTML = `✨ <strong>已選 ${sel.xing} 張「行」卡！</strong>請直接點擊左側地圖上<strong>閃爍發光的節點</strong>前進（最多 ${steps} 步）。`;
+    } else {
+      promptEl.innerHTML = `💡 <strong>輪到您行動：</strong>點選「行」卡後點擊地圖節點移動；或點選「靜心調息」補 2 牌並校正天平。`;
+    }
+  } else {
+    promptEl.innerHTML = `⏳ 目前輪到 <strong>${escapeHtml(cur.name)}</strong> 思惟行旅，請稍候...`;
+  }
+
+  const handGrid = document.getElementById('handGrid');
+  handGrid.innerHTML = viewPlayer.hand.map(card => {
+    const isSel = myTurn && selectedHandUids.includes(card.uid);
+    return `
+      <div class="game-card type-${card.type} ${isSel ? 'selected' : ''}" onclick="toggleCardSelect('${card.uid}')">
+        <span class="card-tag">${card.type === 'xing' ? '行・實踐' : '解・智慧'}</span>
+        <span class="card-name">${card.name}</span>
+        <span class="card-desc">${card.desc}</span>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('btnMoveAction').disabled = !myTurn || gameState.hasMovedThisTurn;
+  document.getElementById('btnMeditateAction').disabled = !myTurn || gameState.hasMovedThisTurn;
+  document.getElementById('btnVisitCurrentAction').disabled = false;
+}
+
+function toggleCardSelect(uid) {
+  if (!isMyTurn()) {
+    showToast('⏳ 目前尚未輪到您的回合哦！');
+    return;
+  }
+  const idx = selectedHandUids.indexOf(uid);
+  if (idx === -1) selectedHandUids.push(uid);
+  else selectedHandUids.splice(idx, 1);
+
+  renderHandArea();
+  renderBoardSVG();
+  if (document.getElementById('trialModal').classList.contains('open')) {
+    renderModalHandCards();
+  }
+}
+
+function renderBoardSVG() {
+  const svg = document.getElementById('boardSvg');
+  const cur = gameState.players[gameState.currentIdx];
+  const myTurn = isMyTurn();
+  const sel = getSelectedCardCounts();
+
+  // Determine reachable nodes if player selected 'xing' cards
+  let reachableMap = {};
+  if (myTurn && !gameState.hasMovedThisTurn && sel.jie === 0 && (sel.xing + (cur.freeMoveDiscount || 0)) >= 1) {
+    const steps = Math.min(2, sel.xing + (cur.freeMoveDiscount || 0));
+    reachableMap = getReachableNodes(cur, steps);
+  }
+
+  // Stage background bands
+  const stageBands = [
+    { stage: 1, x: 20,  w: 265, label: '一・發心', fill: 'rgba(197, 146, 46, 0.06)' },
+    { stage: 2, x: 285, w: 235, label: '二・歷練', fill: 'rgba(21, 101, 192, 0.05)' },
+    { stage: 3, x: 520, w: 235, label: '三・慈悲', fill: 'rgba(194, 24, 91, 0.05)' },
+    { stage: 4, x: 755, w: 230, label: '四・觀照', fill: 'rgba(46, 125, 50, 0.05)' },
+    { stage: 5, x: 985, w: 185, label: '五・圓滿', fill: 'rgba(123, 31, 162, 0.07)' }
+  ];
+
+  let out = '';
+  stageBands.forEach(b => {
+    out += `
+      <rect x="${b.x}" y="24" width="${b.w}" height="672" rx="14" fill="${b.fill}" stroke="rgba(184,132,40,0.22)" stroke-dasharray="4 4"/>
+      <text x="${b.x + b.w/2}" y="52" text-anchor="middle" font-size="15" font-weight="bold" fill="#6d3f21" opacity="0.8">${b.label}</text>
+    `;
+  });
+
+  // Draw network edges
+  BOARD_EDGES.forEach(([u, v]) => {
+    const p1 = NODE_POSITIONS[u - 1];
+    const p2 = NODE_POSITIONS[v - 1];
+    const isHighlight = (u === cur.nodeId && reachableMap[v]);
+    out += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"
+      stroke="${isHighlight ? '#d84315' : '#bca882'}"
+      stroke-width="${isHighlight ? '3.2' : '1.6'}"
+      stroke-opacity="${isHighlight ? '0.9' : '0.65'}" />`;
+  });
+
+  // Draw 53 nodes
+  NODE_POSITIONS.forEach(pos => {
+    const adv = ADVISORS_53[pos.id - 1];
+    const catColor = CATEGORY_META[adv.cat].color;
+    const reachInfo = reachableMap[pos.id];
+    const isReachable = reachInfo && !reachInfo.blockedReason;
+    const isBlocked = reachInfo && reachInfo.blockedReason;
+    const isFinal = pos.id === 53;
+
+    out += `
+      <g class="${isReachable ? 'reachable-node' : ''}" transform="translate(${pos.x}, ${pos.y})" onclick="handleNodeClick(${pos.id})" style="cursor:pointer;">
+        ${isFinal ? `<circle r="24" fill="rgba(212, 175, 55, 0.28)" stroke="#d4af37" stroke-width="2"/>` : ''}
+        <circle class="node-bg" r="${isFinal ? 18 : 14.5}"
+          fill="${isReachable ? '#fff3cd' : (isBlocked ? '#fbe9e7' : '#fffdf8')}"
+          stroke="${isReachable ? '#e65100' : (isBlocked ? '#c62828' : catColor)}"
+          stroke-width="${isReachable ? 3.5 : 2.5}" />
+        <text y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="${catColor}">${pos.id}</text>
+        <text y="26" text-anchor="middle" font-size="9.2" font-weight="600" fill="#3e2723">
+          ${adv.name.replace(/（.*）/, '').slice(0, 5)}
+        </text>
+      </g>
+    `;
+  });
+
+  // Draw player pawns clustered cleanly around their current node
+  const nodeOccupants = {};
+  gameState.players.forEach((p, idx) => {
+    if (!nodeOccupants[p.nodeId]) nodeOccupants[p.nodeId] = [];
+    nodeOccupants[p.nodeId].push({ player: p, idx });
+  });
+
+  Object.entries(nodeOccupants).forEach(([nidStr, list]) => {
+    const pos = NODE_POSITIONS[parseInt(nidStr, 10) - 1];
+    list.forEach((item, k) => {
+      const angle = (k / list.length) * Math.PI * 2 - Math.PI / 2;
+      const offsetR = list.length === 1 ? 0 : 11;
+      const px = pos.x + Math.cos(angle) * offsetR;
+      const py = pos.y + Math.sin(angle) * offsetR - 14;
+      const isCur = item.idx === gameState.currentIdx;
+      out += `
+        <g transform="translate(${px}, ${py})" style="pointer-events:none;">
+          ${isCur ? `<circle r="11" fill="none" stroke="#ffd54f" stroke-width="2.5"/>` : ''}
+          <circle r="8.5" fill="${item.player.color}" stroke="#ffffff" stroke-width="2"/>
+          <text y="3" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">${item.idx + 1}</text>
+        </g>
+      `;
+    });
+  });
+
+  svg.innerHTML = out;
+}
+
+function focusStage(stageNum, btnEl) {
+  document.querySelectorAll('.stage-pill').forEach(el => el.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const vp = document.getElementById('mapViewport');
+  const targetX = [0, 0, 250, 490, 720, 920][stageNum] || 0;
+  vp.scrollTo({ left: targetX, behavior: 'smooth' });
+}
+
+function scrollToCurrentPlayer() {
+  if (!gameState) return;
+  const cur = gameState.players[gameState.currentIdx];
+  const pos = NODE_POSITIONS[cur.nodeId - 1];
+  const vp = document.getElementById('mapViewport');
+  vp.scrollTo({
+    left: Math.max(0, pos.x - vp.clientWidth / 2),
+    top: Math.max(0, pos.y - vp.clientHeight / 2),
+    behavior: 'smooth'
+  });
+}
+
+function appendLog(htmlMsg) {
+  if (!gameState) return;
+  gameState.logs.unshift(htmlMsg);
+  if (gameState.logs.length > 40) gameState.logs.pop();
+  renderLogs();
+}
+
+function renderLogs() {
+  const box = document.getElementById('logBox');
+  box.innerHTML = gameState.logs.map(entry => `<div class="log-entry">${entry}</div>`).join('');
+}
+
+function sendReaction(text) {
+  if (!gameState) return;
+  const me = getViewPlayer();
+  const senderName = me ? me.name : '求法者';
+  if (onlineRole === 'guest') {
+    if (hostConn && hostConn.open) {
+      hostConn.send({ type: 'REACTION', senderName, text });
+    }
+  } else {
+    appendLog(`💬 <strong>${escapeHtml(senderName)}</strong>：${escapeHtml(text)}`);
+    broadcastState();
+  }
+}
+
+function showVictoryModal() {
+  const ranked = gameState.players
+    .map(p => ({ player: p, breakdown: computeTotalScore(p) }))
+    .sort((a, b) => b.breakdown.total - a.breakdown.total);
+
+  const html = ranked.map((item, rank) => {
+    const { player, breakdown } = item;
+    const medal = rank === 0 ? '🏆 菩提圓滿第一' : `第 ${rank + 1} 名`;
+    return `
+      <div class="player-slot" style="justify-content:space-between; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="pawn-dot" style="background:${player.color};"></span>
+          <div>
+            <strong>${medal}・${escapeHtml(player.name)}</strong>
+            <div style="font-size:0.78rem; color:var(--ink-muted);">
+              印記 ${breakdown.wisdom}分 ＋ 平衡獎勵 ${breakdown.balBonus}分 ＋ 廣納百川(${breakdown.sets}組) ${breakdown.setBonus}分
+            </div>
+          </div>
+        </div>
+        <div style="font-size:1.2rem; font-weight:bold; color:#8a5a00;">${breakdown.total} 分</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('scoreboardContainer').innerHTML = html;
+  openModal('victoryModal');
+}
+
+// ============================================================================
+// 12. MODALS & GALLERY
+// ============================================================================
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function openGalleryModal() {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid.innerHTML) {
+    grid.innerHTML = ADVISORS_53.map(adv => {
+      const cat = CATEGORY_META[adv.cat];
+      return `
+        <div class="gallery-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+            <strong style="color:#3e2723;">#${adv.id} ${adv.name}</strong>
+            <span style="background:${cat.color}; color:#fff; font-size:0.68rem; padding:1px 6px; border-radius:8px;">${cat.label}</span>
+          </div>
+          <div style="font-size:0.74rem; color:#6b5344; margin-bottom:3px;">
+            需求：${adv.xing}行 ${adv.jie}解 ｜ 印記：+${adv.pts}分
+          </div>
+          <div style="font-size:0.72rem; color:#4e342e;">${adv.special}</div>
+        </div>
+      `;
+    }).join('');
+  }
+  openModal('galleryModal');
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+</script>
+</body>
+</html>
